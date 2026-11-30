@@ -150,12 +150,13 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:700px){.signup{grid-template-columns:1fr}.signup-row{flex-direction:column}.signup .btn{justify-content:center}}
-.pick-card{padding:0 0 18px!important;overflow:hidden}
-.pick-card .stage{display:block;background:radial-gradient(120% 90% at 50% 30%,#2a2520 0%,#0d0b09 70%);border-bottom:1px solid var(--line);margin-bottom:12px}
-.pick-card .stage img{display:block;width:100%;height:auto;margin:0;border-radius:0}
-.pick-card .pick-name,.pick-card .pick-one,.pick-card .pick-price{padding:0 16px}
-.pick-card:hover .stage img{transform:translateY(-3px);transition:transform .25s}
-.pick{grid-template-columns:repeat(3,1fr)!important}
+.pick-card{padding:0!important;overflow:visible;border:0!important;background:none!important;gap:0!important}
+.pick-card .stage{display:block;position:relative;z-index:0;margin-bottom:-18%}
+.pick-card .stage img{display:block;width:100%;height:auto;margin:0;border-radius:0;transition:transform .25s}
+.pick-card .info{position:relative;z-index:1;display:flex;flex-direction:column;gap:6px;flex:1;border:1px solid var(--line);border-radius:10px;padding:16px 16px 18px;padding-top:calc(18% * 0 + 14px)}
+.pick-card:hover .info{border-color:var(--bronze)}
+.pick-card:hover .stage img{transform:translateY(-3px)}
+.pick{grid-template-columns:repeat(3,1fr)!important;row-gap:44px!important;column-gap:22px!important}
 @media(max-width:900px){.pick{grid-template-columns:repeat(2,1fr)!important}}
 @media(max-width:560px){.pick{grid-template-columns:1fr!important}}
 </style>
@@ -198,17 +199,17 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
       <button type="button" data-f="utilities" aria-pressed="false">Utilities</button>
     </div>
     <div class="pick">
-      <a class="pick-card" data-cat="effects" href="/plugins/#hammerplate"><span class="stage"><img src="/plugins/img/float/hammerplate.webp" alt="" loading="lazy"></span><span class="pick-name">Hammerplate <span class="new-tag">New</span></span><span class="pick-one">A cymbal reverb: a cymbal sample becomes the reverb</span><span class="pick-price free">Free</span></a>
-      <a class="pick-card" data-cat="utilities" href="/plugins/#haze"><span class="stage"><img src="/plugins/img/float/haze.webp" alt="" loading="lazy"></span><span class="pick-name">Haze <span class="new-tag">New</span></span><span class="pick-one">A picture of your mix, like light on a stage</span><span class="pick-price free">Free</span></a>
-      <a class="pick-card" data-cat="effects" href="/plugins/#tremor"><span class="stage"><img src="/plugins/img/float/tremor.webp" alt="" loading="lazy"></span><span class="pick-name">Tremor</span><span class="pick-one">A tremolo you shape like an EQ</span><span class="pick-price free">Free</span></a>
-      <a class="pick-card" data-cat="effects" href="/plugins/#kestrel"><span class="stage"><img src="/plugins/img/float/kestrel.webp" alt="" loading="lazy"></span><span class="pick-name">Kestrel <span class="new-tag">New</span></span><span class="pick-one">Try it</span><span class="pick-price free">Free</span></a>
-      <a class="pick-card" data-cat="utilities" href="/plugins/#column"><span class="stage"><img src="/plugins/img/float/column.webp" alt="" loading="lazy"></span><span class="pick-name">Column</span><span class="pick-one">A console channel strip that changes nothing</span><span class="pick-price free">Free</span></a>
-      <a class="pick-card" data-cat="instruments" href="/plugins/#lantern"><span class="stage"><img src="/plugins/img/float/lantern.webp" alt="" loading="lazy"></span><span class="pick-name">Lantern</span><span class="pick-one">An instrument that plays a picture</span><span class="pick-price free">Free</span></a>
-      <a class="pick-card" data-cat="effects" href="/plugins/#sediment"><span class="stage"><img src="/plugins/img/float/sediment.webp" alt="" loading="lazy"></span><span class="pick-name">Sediment</span><span class="pick-one">A reverb you shape like an EQ</span><span class="pick-price free">Free</span></a>
-      <a class="pick-card" data-cat="effects" href="/plugins/#strata"><span class="stage"><img src="/plugins/img/float/strata.webp" alt="" loading="lazy"></span><span class="pick-name">Strata</span><span class="pick-one">A delay that only echoes the frequencies you choose</span><span class="pick-price free">Free</span></a>
-      <a class="pick-card" data-cat="instruments" href="/plugins/#groan"><span class="stage"><img src="/plugins/img/float/groan.webp" alt="" loading="lazy"></span><span class="pick-name">Groan</span><span class="pick-one">A kick drum synth</span><span class="pick-price free">Free</span></a>
-      <a class="pick-card" data-cat="utilities" href="/plugins/#mono"><span class="stage"><img src="/plugins/img/float/mono.webp" alt="" loading="lazy"></span><span class="pick-name">Mono</span><span class="pick-one">One button to hear your mix in mono</span><span class="pick-price free">Free</span></a>
-      <a class="pick-card" data-cat="instruments" href="/"><span class="stage"><img src="/plugins/img/float/alloy.webp" alt="" loading="lazy"></span><span class="pick-name">Alloy</span><span class="pick-one">A cymbal player with real hand-hammered hits</span><span class="pick-price free">Free</span></a>
+      <a class="pick-card" data-cat="effects" href="/plugins/#hammerplate"><span class="stage"><img src="/plugins/img/float/hammerplate.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Hammerplate <span class="new-tag">New</span></span><span class="pick-one">A cymbal reverb: a cymbal sample becomes the reverb</span><span class="pick-price free">Free</span></span></a>
+      <a class="pick-card" data-cat="utilities" href="/plugins/#haze"><span class="stage"><img src="/plugins/img/float/haze.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Haze <span class="new-tag">New</span></span><span class="pick-one">A picture of your mix, like light on a stage</span><span class="pick-price free">Free</span></span></a>
+      <a class="pick-card" data-cat="effects" href="/plugins/#tremor"><span class="stage"><img src="/plugins/img/float/tremor.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Tremor</span><span class="pick-one">A tremolo you shape like an EQ</span><span class="pick-price free">Free</span></span></a>
+      <a class="pick-card" data-cat="effects" href="/plugins/#kestrel"><span class="stage"><img src="/plugins/img/float/kestrel.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Kestrel <span class="new-tag">New</span></span><span class="pick-one">Try it</span><span class="pick-price free">Free</span></span></a>
+      <a class="pick-card" data-cat="utilities" href="/plugins/#column"><span class="stage"><img src="/plugins/img/float/column.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Column</span><span class="pick-one">A console channel strip that changes nothing</span><span class="pick-price free">Free</span></span></a>
+      <a class="pick-card" data-cat="instruments" href="/plugins/#lantern"><span class="stage"><img src="/plugins/img/float/lantern.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Lantern</span><span class="pick-one">An instrument that plays a picture</span><span class="pick-price free">Free</span></span></a>
+      <a class="pick-card" data-cat="effects" href="/plugins/#sediment"><span class="stage"><img src="/plugins/img/float/sediment.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Sediment</span><span class="pick-one">A reverb you shape like an EQ</span><span class="pick-price free">Free</span></span></a>
+      <a class="pick-card" data-cat="effects" href="/plugins/#strata"><span class="stage"><img src="/plugins/img/float/strata.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Strata</span><span class="pick-one">A delay that only echoes the frequencies you choose</span><span class="pick-price free">Free</span></span></a>
+      <a class="pick-card" data-cat="instruments" href="/plugins/#groan"><span class="stage"><img src="/plugins/img/float/groan.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Groan</span><span class="pick-one">A kick drum synth</span><span class="pick-price free">Free</span></span></a>
+      <a class="pick-card" data-cat="utilities" href="/plugins/#mono"><span class="stage"><img src="/plugins/img/float/mono.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Mono</span><span class="pick-one">One button to hear your mix in mono</span><span class="pick-price free">Free</span></span></a>
+      <a class="pick-card" data-cat="instruments" href="/"><span class="stage"><img src="/plugins/img/float/alloy.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Alloy</span><span class="pick-one">A cymbal player with real hand-hammered hits</span><span class="pick-price free">Free</span></span></a>
     </div>
     <p class="pick-note"><a href="/how-the-plugins-are-made/">How the plugins are made</a></p>
     <form class="signup" id="signup" novalidate>
