@@ -1,0 +1,4 @@
+# Haze update file. Haze reads this once a day.
+# When a new Haze is out, change the version line (and the url if the download page moves).
+version 1.0
+url https://cymbalsamples.com/haze
