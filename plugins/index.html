@@ -150,6 +150,15 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:700px){.signup{grid-template-columns:1fr}.signup-row{flex-direction:column}.signup .btn{justify-content:center}}
+.pick-card{padding:0!important;overflow:visible;border:0!important;background:none!important;gap:0!important}
+.pick-card .stage{display:block;position:relative;z-index:0;margin-bottom:-18%}
+.pick-card .stage img{display:block;width:100%;height:auto;margin:0;border-radius:0;transition:transform .25s}
+.pick-card .pick-price{visibility:hidden}
+.pick-card .info{position:relative;z-index:1;display:flex;flex-direction:column;gap:6px;flex:1;border:0;padding:14px 16px 0}
+.pick-card:hover .stage img{transform:translateY(-3px)}
+.pick{grid-template-columns:repeat(3,1fr)!important;row-gap:44px!important;column-gap:22px!important}
+@media(max-width:900px){.pick{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:560px){.pick{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body>
@@ -190,17 +199,17 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
       <button type="button" data-f="utilities" aria-pressed="false">Utilities</button>
     </div>
     <div class="pick">
-      <a class="pick-card" data-cat="effects" href="#hammerplate"><img src="img/Hammerplate-icon-256.png" alt=""><span class="pick-name">Hammerplate <span class="new-tag">New</span></span><span class="pick-one">A cymbal reverb: a cymbal sample becomes the reverb</span><span class="pick-price free">Free</span></a>
-      <a class="pick-card" data-cat="utilities" href="#haze"><img src="img/Haze-icon-256.png" alt=""><span class="pick-name">Haze <span class="new-tag">New</span></span><span class="pick-one">A picture of your mix, like light on a stage</span><span class="pick-price free">Free</span></a>
-      <a class="pick-card" data-cat="effects" href="#tremor"><img src="img/Tremor-icon-256.png" alt=""><span class="pick-name">Tremor</span><span class="pick-one">A tremolo you shape like an EQ</span><span class="pick-price free">Free</span></a>
-      <a class="pick-card" data-cat="effects" href="#kestrel"><img src="img/Kestrel-icon-256.png" alt=""><span class="pick-name">Kestrel <span class="new-tag">New</span></span><span class="pick-one">Try it</span><span class="pick-price free">Free</span></a>
-      <a class="pick-card" data-cat="utilities" href="#column"><img src="img/Column-icon-256.png" alt=""><span class="pick-name">Column</span><span class="pick-one">A console channel strip that changes nothing</span><span class="pick-price free">Free</span></a>
-      <a class="pick-card" data-cat="instruments" href="#lantern"><img src="img/Lantern-icon-256.png" alt=""><span class="pick-name">Lantern</span><span class="pick-one">An instrument that plays a picture</span><span class="pick-price free">Free</span></a>
-      <a class="pick-card" data-cat="effects" href="#sediment"><img src="img/Sediment-icon-256.png" alt=""><span class="pick-name">Sediment</span><span class="pick-one">A reverb you shape like an EQ</span><span class="pick-price free">Free</span></a>
-      <a class="pick-card" data-cat="effects" href="#strata"><img src="img/Strata-icon-256.png" alt=""><span class="pick-name">Strata</span><span class="pick-one">A delay that only echoes the frequencies you choose</span><span class="pick-price free">Free</span></a>
-      <a class="pick-card" data-cat="instruments" href="#groan"><img src="img/Groan-icon-256.png" alt=""><span class="pick-name">Groan</span><span class="pick-one">A kick drum synth</span><span class="pick-price free">Free</span></a>
-      <a class="pick-card" data-cat="utilities" href="#mono"><img src="img/Mono-icon-256.png" alt=""><span class="pick-name">Mono</span><span class="pick-one">One button to hear your mix in mono</span><span class="pick-price free">Free</span></a>
-      <a class="pick-card" data-cat="instruments" href="/"><img src="img/Column-icon-256.png" alt=""><span class="pick-name">Alloy</span><span class="pick-one">A cymbal player with real hand-hammered hits</span><span class="pick-price free">Free</span></a>
+      <a class="pick-card" data-cat="effects" href="/plugins/#hammerplate"><span class="stage"><img src="/plugins/img/float/hammerplate.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Hammerplate <span class="new-tag">New</span></span><span class="pick-one">A cymbal reverb: a cymbal sample becomes the reverb</span><span class="pick-price free">Free</span></span></a>
+      <a class="pick-card" data-cat="utilities" href="/plugins/#haze"><span class="stage"><img src="/plugins/img/float/haze.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Haze <span class="new-tag">New</span></span><span class="pick-one">A picture of your mix, like light on a stage</span><span class="pick-price free">Free</span></span></a>
+      <a class="pick-card" data-cat="effects" href="/plugins/#tremor"><span class="stage"><img src="/plugins/img/float/tremor.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Tremor</span><span class="pick-one">A tremolo you shape like an EQ</span><span class="pick-price free">Free</span></span></a>
+      <a class="pick-card" data-cat="effects" href="/plugins/#kestrel"><span class="stage"><img src="/plugins/img/float/kestrel.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Kestrel <span class="new-tag">New</span></span><span class="pick-one">Try it</span><span class="pick-price free">Free</span></span></a>
+      <a class="pick-card" data-cat="utilities" href="/plugins/#column"><span class="stage"><img src="/plugins/img/float/column.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Column</span><span class="pick-one">A console channel strip that changes nothing</span><span class="pick-price free">Free</span></span></a>
+      <a class="pick-card" data-cat="instruments" href="/plugins/#lantern"><span class="stage"><img src="/plugins/img/float/lantern.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Lantern</span><span class="pick-one">An instrument that plays a picture</span><span class="pick-price free">Free</span></span></a>
+      <a class="pick-card" data-cat="effects" href="/plugins/#sediment"><span class="stage"><img src="/plugins/img/float/sediment.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Sediment</span><span class="pick-one">A reverb you shape like an EQ</span><span class="pick-price free">Free</span></span></a>
+      <a class="pick-card" data-cat="effects" href="/plugins/#strata"><span class="stage"><img src="/plugins/img/float/strata.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Strata</span><span class="pick-one">A delay that only echoes the frequencies you choose</span><span class="pick-price free">Free</span></span></a>
+      <a class="pick-card" data-cat="instruments" href="/plugins/#groan"><span class="stage"><img src="/plugins/img/float/groan.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Groan</span><span class="pick-one">A kick drum synth</span><span class="pick-price free">Free</span></span></a>
+      <a class="pick-card" data-cat="utilities" href="/plugins/#mono"><span class="stage"><img src="/plugins/img/float/mono.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Mono</span><span class="pick-one">One button to hear your mix in mono</span><span class="pick-price free">Free</span></span></a>
+      <a class="pick-card" data-cat="instruments" href="/"><span class="stage"><img src="/plugins/img/float/alloy.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Alloy</span><span class="pick-one">A cymbal player with real hand-hammered hits</span><span class="pick-price free">Free</span></span></a>
     </div>
     <p class="pick-note"><a href="/how-the-plugins-are-made/">How the plugins are made</a></p>
     <form class="signup" id="signup" novalidate>
@@ -222,7 +231,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
   <div class="wrap">
     <div class="plug" id="hammerplate">
       <div class="plug-text">
-        <div class="plug-head"><img src="img/Hammerplate-icon-256.png" alt="Hammerplate icon"><h2>Hammerplate</h2></div>
+        <div class="plug-head"><img src="/plugins/img/Hammerplate-icon-256.png" alt="Hammerplate icon"><h2>Hammerplate</h2></div>
         <p class="one">A cymbal reverb.</p>
         <p>Load a sample of a cymbal and it becomes the reverb. Whatever you play through it rings the cymbal, the way a plate reverb rings a sheet of steel.</p>
         <p>Any sample works, mono or stereo. The sample is saved inside your project.</p>
@@ -241,7 +250,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
         <a class="btn" href="https://www.patreon.com/cymbalsamples" target="_blank" rel="noopener">Support me on Patreon</a>
       </div>
       <div class="shots">
-        <div><img src="img/Hammerplate-1.0-window.jpg" width="900" height="677" alt="The Hammerplate window with a cymbal loaded" loading="lazy"></div>
+        <div><img src="/plugins/img/Hammerplate-1.0-window.jpg" width="900" height="677" alt="The Hammerplate window with a cymbal loaded" loading="lazy"></div>
       </div>
     </div>
 
@@ -283,7 +292,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
   <div class="wrap">
     <div class="plug" id="haze">
       <div class="plug-text">
-        <div class="plug-head"><img src="img/Haze-icon-256.png" alt="Haze icon"><h2>Haze</h2></div>
+        <div class="plug-head"><img src="/plugins/img/Haze-icon-256.png" alt="Haze icon"><h2>Haze</h2></div>
         <p class="one">A picture of your mix, like light on a stage.</p>
         <p>Bass is at the bottom, treble at the top, and each sound lights up where it is panned, left to right. Brightness follows the level, so a kick pulses at the bottom and cymbals flash near the top on their side of the mix.</p>
         <p>Haze never changes the sound: what goes in comes out bit for bit. The picture can go in its own window, on a second screen or full screen.</p>
@@ -301,7 +310,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
         <a class="btn" href="https://www.patreon.com/cymbalsamples" target="_blank" rel="noopener">Support me on Patreon</a>
       </div>
       <div class="shots">
-        <div><img src="img/Haze-1.0-window.jpg" width="900" height="603" alt="The Haze window" loading="lazy"></div>
+        <div><img src="/plugins/img/Haze-1.0-window.jpg" width="900" height="603" alt="The Haze window" loading="lazy"></div>
       </div>
     </div>
 
@@ -343,7 +352,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
   <div class="wrap">
     <div class="plug" id="tremor">
       <div class="plug-text">
-        <div class="plug-head"><img src="img/Tremor-icon-256.png" alt="Tremor icon"><h2>Tremor</h2></div>
+        <div class="plug-head"><img src="/plugins/img/Tremor-icon-256.png" alt="Tremor icon"><h2>Tremor</h2></div>
         <p class="one">A tremolo you shape like an EQ.</p>
         <p>Draw up to five bands to pick out parts of the sound. Each band rises and falls with its own wave, so you can pulse just the bass, or just the top. One band over the whole range is a plain tremolo.</p>
         <ul class="feat">
@@ -363,7 +372,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
       </div>
       <div class="shots">
         <div class="vid" id="tremor-vid">
-          <video src="img/Tremor-1.0-in-action.mp4" poster="img/Tremor-1.0-video-poster.jpg" width="900" height="830" preload="none" playsinline></video>
+          <video src="/plugins/img/Tremor-1.0-in-action.mp4" poster="/plugins/img/Tremor-1.0-video-poster.jpg" width="900" height="830" preload="none" playsinline></video>
           <button class="vid-play" type="button" aria-label="Play the Tremor video"><span class="vid-btn"></span><span class="vid-label">Watch Tremor in action · 25 s · sound on</span></button>
         </div>
         <div class="cap">Video: a drum loop, with bands added and moved while it plays.</div>
@@ -392,7 +401,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
   <div class="wrap">
     <div class="plug" id="kestrel">
       <div class="plug-text">
-        <div class="plug-head"><img src="img/Kestrel-icon-256.png" alt="Kestrel icon"><h2>Kestrel</h2></div>
+        <div class="plug-head"><img src="/plugins/img/Kestrel-icon-256.png" alt="Kestrel icon"><h2>Kestrel</h2></div>
         <p class="one">Try it.</p>
 
       </div>
@@ -401,7 +410,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
         <a class="btn" href="https://www.patreon.com/cymbalsamples" target="_blank" rel="noopener">Support me on Patreon</a>
       </div>
       <div class="shots">
-        <div><img src="img/Kestrel-1.1-window.jpg" width="760" height="466" alt="The Kestrel window" loading="lazy"></div>
+        <div><img src="/plugins/img/Kestrel-1.1-window.jpg" width="760" height="466" alt="The Kestrel window" loading="lazy"></div>
       </div>
     </div>
 
@@ -442,7 +451,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
   <div class="wrap">
     <div class="plug">
       <div class="plug-text">
-        <div class="plug-head"><img src="img/Column-icon-256.png" alt="Column icon"><h2>Column</h2></div>
+        <div class="plug-head"><img src="/plugins/img/Column-icon-256.png" alt="Column icon"><h2>Column</h2></div>
         <p class="one">A console channel strip that changes nothing.</p>
         <p>Column is one channel of a mixing console, built to look and move like the real thing: input gain and filters, a four-band EQ, aux sends, pan, solo, mute and a fader.</p>
         <p>All the channel controls do precisely nothing. Your audio comes out exactly as it went in, sample for sample, with no delay, whatever the controls are set to. Every control is still a real parameter, so you can move it and automate it.</p>
@@ -458,7 +467,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
         </ul>
       </div>
       <div class="shots">
-        <div><img src="img/Column-1.0-window.jpg" width="760" height="1024" alt="The Column channel strip window"></div>
+        <div><img src="/plugins/img/Column-1.0-window.jpg" width="760" height="1024" alt="The Column channel strip window"></div>
       </div>
     </div>
 
@@ -500,7 +509,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
   <div class="wrap">
     <div class="plug" id="lantern">
       <div class="plug-text">
-        <div class="plug-head"><img src="img/Lantern-icon-256.png" alt="Lantern icon"><h2>Lantern</h2></div>
+        <div class="plug-head"><img src="/plugins/img/Lantern-icon-256.png" alt="Lantern icon"><h2>Lantern</h2></div>
         <p class="one">An instrument that plays a picture.</p>
         <p>Drop in a picture and a line moves across it. NOTES turns the bright places under the line into notes in a key, played by Lantern's own synth and sent out as MIDI. SPECTRUM plays the slice under the line as a spectrum, so the picture shows up on a spectrogram. Use either, or both.</p>
         <ul class="feat">
@@ -521,7 +530,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
       </div>
       <div class="shots">
         <div class="vid" id="lantern-vid">
-          <video src="img/Lantern-1.0-in-action.mp4" poster="img/Lantern-1.0-video-poster.jpg" width="1280" height="690" preload="none" playsinline></video>
+          <video src="/plugins/img/Lantern-1.0-in-action.mp4" poster="/plugins/img/Lantern-1.0-video-poster.jpg" width="1280" height="690" preload="none" playsinline></video>
           <button class="vid-play" type="button" aria-label="Play the Lantern video"><span class="vid-btn"></span><span class="vid-label">Watch Lantern in action · 36 s · sound on</span></button>
         </div>
         <div class="cap">Video: one picture played through Lantern's sounds, scan modes and spectrum, ending on a chord progression. Lantern's own sound only.</div>
@@ -550,7 +559,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
   <div class="wrap">
     <div class="plug" id="sediment">
       <div class="plug-text">
-        <div class="plug-head"><img src="img/Sediment-icon-256.png" alt="Sediment icon"><h2>Sediment</h2></div>
+        <div class="plug-head"><img src="/plugins/img/Sediment-icon-256.png" alt="Sediment icon"><h2>Sediment</h2></div>
         <p class="one">A reverb you shape like an EQ.</p>
         <p>Draw up to five bands on the curve to pick out parts of the sound. Each band goes to its own reverb, with its own size, decay and pre-delay, and the dry sound is never filtered.</p>
         <ul class="feat">
@@ -570,7 +579,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
       </div>
       <div class="shots">
         <div class="vid" id="sediment-vid">
-          <video src="img/Sediment-1.0-in-action.mp4" poster="img/Sediment-1.0-video-poster.jpg" width="940" height="846" preload="none" playsinline></video>
+          <video src="/plugins/img/Sediment-1.0-in-action.mp4" poster="/plugins/img/Sediment-1.0-video-poster.jpg" width="940" height="846" preload="none" playsinline></video>
           <button class="vid-play" type="button" aria-label="Play the Sediment video"><span class="vid-btn"></span><span class="vid-label">Watch Sediment in action · 27 s · sound on</span></button>
         </div>
         <div class="cap">Video: a drum loop, with four bands added and moved while it plays, one frozen.</div>
@@ -600,7 +609,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
   <div class="wrap">
     <div class="plug" id="strata">
       <div class="plug-text">
-        <div class="plug-head"><img src="img/Strata-icon-256.png" alt="Strata icon"><h2>Strata</h2></div>
+        <div class="plug-head"><img src="/plugins/img/Strata-icon-256.png" alt="Strata icon"><h2>Strata</h2></div>
         <p class="one">A delay that only echoes the frequencies you choose.</p>
         <p>Draw up to five bands on the curve to pick out parts of the sound. Each band gets its own echo time, feedback and pan, and everything else stays dry. Your original signal is never filtered.</p>
         <ul class="feat">
@@ -622,7 +631,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
       </div>
       <div class="shots">
         <div class="vid" id="strata-vid">
-          <video src="img/Strata-1.1-in-action.mp4" poster="img/Strata-1.1-video-poster.jpg" width="900" height="790" preload="none" playsinline></video>
+          <video src="/plugins/img/Strata-1.1-in-action.mp4" poster="/plugins/img/Strata-1.1-video-poster.jpg" width="900" height="790" preload="none" playsinline></video>
           <button class="vid-play" type="button" aria-label="Play the Strata video"><span class="vid-btn"></span><span class="vid-label">Watch Strata in action · 26 s · sound on</span></button>
         </div>
         <div class="cap">Video: a drum loop, with four bands added and moved while it plays.</div>
@@ -667,7 +676,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
   <div class="wrap">
     <div class="plug" id="groan">
       <div class="plug-text">
-        <div class="plug-head"><img src="img/Groan-icon-256.png" alt="Groan icon"><h2>Groan</h2></div>
+        <div class="plug-head"><img src="/plugins/img/Groan-icon-256.png" alt="Groan icon"><h2>Groan</h2></div>
         <p class="one">A kick drum synth.</p>
         <p>Each note is a pitched body that glides from a start pitch down to an end pitch, with a click and a thump on the front. Drag the S and E handles on the display to set the pitches and the glide, then add drive, crackle and rattle for texture.</p>
         <ul class="feat">
@@ -687,11 +696,11 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
       </div>
       <div class="shots">
         <div class="vid" id="groan-vid">
-          <video src="img/Groan-1.0-in-action.mp4" poster="img/Groan-1.0-video-poster.jpg" width="900" height="630" preload="none" playsinline></video>
+          <video src="/plugins/img/Groan-1.0-in-action.mp4" poster="/plugins/img/Groan-1.0-video-poster.jpg" width="900" height="630" preload="none" playsinline></video>
           <button class="vid-play" type="button" aria-label="Play the Groan video"><span class="vid-btn"></span><span class="vid-label">Watch Groan in action · 29 s · sound on</span></button>
         </div>
         <div class="cap">Video: a beat playing, with the kick changed live in Groan.</div>
-        <img src="img/Groan-1.0-window-EQ.jpg" width="900" height="630" alt="The Groan EQ tab, with pre and post four-band EQs" loading="lazy">
+        <img src="/plugins/img/Groan-1.0-window-EQ.jpg" width="900" height="630" alt="The Groan EQ tab, with pre and post four-band EQs" loading="lazy">
         <div class="cap">The EQ tab.</div>
       </div>
     </div>
@@ -718,7 +727,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
   <div class="wrap">
     <div class="plug">
       <div class="plug-text">
-        <div class="plug-head"><img src="img/Mono-icon-256.png" alt="Mono icon"><h2>Mono</h2></div>
+        <div class="plug-head"><img src="/plugins/img/Mono-icon-256.png" alt="Mono icon"><h2>Mono</h2></div>
         <p class="one">One big button: stereo or mono, nothing else.</p>
         <p>Phones, laptops, club systems and Bluetooth speakers all fold your mix to mono sooner or later. Mono lets you hear that with one click, so you can catch anything that disappears.</p>
         <p>Press it and both sides play the same signal. Press it again and your audio comes back untouched, bit for bit. Every switch fades over 10 ms, so it never clicks, even mid-playback or under automation.</p>
@@ -731,8 +740,8 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
         </ul>
       </div>
       <div class="shots">
-        <div><img src="img/Mono-1.0-panel-mono.png" width="760" height="420" alt="Mono plug-in switched to MONO"><div class="cap">MONO</div></div>
-        <div><img src="img/Mono-1.0-panel-stereo.png" width="760" height="420" alt="Mono plug-in switched to STEREO"><div class="cap">STEREO</div></div>
+        <div><img src="/plugins/img/Mono-1.0-panel-mono.png" width="760" height="420" alt="Mono plug-in switched to MONO"><div class="cap">MONO</div></div>
+        <div><img src="/plugins/img/Mono-1.0-panel-stereo.png" width="760" height="420" alt="Mono plug-in switched to STEREO"><div class="cap">STEREO</div></div>
       </div>
     </div>
 
