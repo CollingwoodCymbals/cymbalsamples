@@ -206,6 +206,8 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
       <button type="button" data-f="utilities" aria-pressed="false">Utilities</button>
     </div>
     <div class="pick">
+      <a class="pick-card" data-cat="effects" href="/plugins/#tether"><span class="stage"><img src="/plugins/img/float/tether.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Tether <span class="new-tag">New</span></span><span class="pick-one">Draw a movement and it plays in time</span><span class="pick-price free">Free</span></span></a>
+      <a class="pick-card" data-cat="effects" href="/plugins/#tether-3d"><span class="stage"><img src="/plugins/img/float/tether-3d.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Tether 3D <span class="new-tag">New</span></span><span class="pick-one">Draw a movement in a block, in 3D</span><span class="pick-price free">Free</span></span></a>
       <a class="pick-card" data-cat="effects" href="/plugins/#hammerplate"><span class="stage"><img src="/plugins/img/float/hammerplate.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Hammerplate <span class="new-tag">New</span></span><span class="pick-one">A cymbal reverb: a cymbal sample becomes the reverb</span><span class="pick-price free">Free</span></span></a>
       <a class="pick-card" data-cat="utilities" href="/plugins/#haze"><span class="stage"><img src="/plugins/img/float/haze.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Haze <span class="new-tag">New</span></span><span class="pick-one">A picture of your mix, like light on a stage</span><span class="pick-price free">Free</span></span></a>
       <a class="pick-card" data-cat="effects" href="/plugins/#tremor"><span class="stage"><img src="/plugins/img/float/tremor.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Tremor</span><span class="pick-one">A tremolo you shape like an EQ</span><span class="pick-price free">Free</span></span></a>
@@ -231,6 +233,130 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
       </div>
       <p class="signup-msg" role="status"></p>
     </form>
+  </div>
+</section>
+
+<section id="tether-sec">
+  <div class="wrap">
+    <div class="plug" id="tether">
+      <div class="plug-text">
+        <div class="plug-head"><h2>Tether</h2></div>
+        <p class="one">Draw a movement and it plays in time.</p>
+        <p>Hold the mouse button in the palette and move. A dot follows at one steady speed, however fast or slow your hand goes, and its path is the drawing. The trail glows bright where your hand moved fast and faint where it moved slowly, like neon.</p>
+        <p>Let go and the drawing loops in time with your DAW. Two lanes turn where the dot is, or how fast your hand moved, into movement in the sound.</p>
+        <ul class="feat">
+          <li>A flat 16:9 palette with two lanes: X, Y or hand speed</li>
+          <li>Lanes move the filter, reverb, volume, pan, delay mix, feedback, delay time and width, each with its own range</li>
+          <li>Filter, reverb, DRIVE (saturation that follows the light) and a delay with ping pong and width</li>
+          <li>Loops in time with your DAW, over 1 to 16 bars</li>
+          <li>EXPORT IMAGE saves the drawing as a 4K picture; load it back in, sound and all</li>
+          <li>Turn, zoom and spin the drawing in time; REPEAT grows copies of it out of the middle</li>
+          <li>Tells you when an update is out</li>
+        </ul>
+      </div>
+      <div class="support">
+        <p>Tether is free. If it's useful to you, you can support me on Patreon.</p>
+        <a class="btn" href="https://www.patreon.com/cymbalsamples" target="_blank" rel="noopener">Support me on Patreon</a>
+      </div>
+      <div class="shots">
+        <div><img src="/plugins/img/Tether-1.0-window.jpg" width="900" height="743" alt="The Tether window with a drawing in the palette" loading="lazy"></div>
+      </div>
+    </div>
+
+    <div class="dl2">
+      <div class="card">
+        <h3>Tether for Windows</h3>
+        <div class="meta">Version 1.0 · VST3 · 64-bit · Windows 10 or 11 · 6.2 MB</div>
+        <p>For Reaper, Ableton Live, Cubase, Studio One, FL Studio, Bitwig and other VST3 hosts.</p>
+        <a class="btn" href="https://github.com/CollingwoodCymbals/cymbalsamples/releases/download/tether-1.0/Tether-1.0-Windows.zip" download>Download for Windows</a>
+      </div>
+      <div class="card">
+        <h3>Tether for Mac</h3>
+        <div class="meta">Version 1.0 · AU + VST3 · Apple silicon &amp; Intel · macOS 10.15+ · 6.8 MB</div>
+        <p>Audio Unit for Logic Pro and GarageBand, plus a VST3 for other hosts. Signed and notarised by Apple.</p>
+        <a class="btn" href="https://github.com/CollingwoodCymbals/cymbalsamples/releases/download/tether-1.0/Tether-1.0-Mac.zip" download>Download for Mac</a>
+      </div>
+    </div>
+    <p class="upd">Pro Tools (AAX) versions are coming soon.</p>
+    <p class="upd"><a href="/downloads/Tether-1.0-Manual.pdf">Read the Tether manual (PDF)</a>. It's also inside both downloads.</p>
+
+    <details class="inst">
+      <summary>How to install</summary>
+      <h4>Windows</h4>
+      <ol class="steps">
+        <li>Unzip the download.</li>
+        <li>Copy the <code>Tether.vst3</code> folder into your VST3 folder. The usual one is <code>C:\Program Files\Common Files\VST3</code></li>
+        <li>Rescan plug-ins in your DAW. Tether is listed under Collingwood Cymbals.</li>
+      </ol>
+      <h4>Mac</h4>
+      <ol class="steps">
+        <li>Unzip the download.</li>
+        <li>In Finder choose Go › Go to Folder… and paste <code>~/Library/Audio/Plug-Ins/Components</code>, then drag <code>Tether.component</code> in. For VST3 hosts, put <code>Tether.vst3</code> in <code>~/Library/Audio/Plug-Ins/VST3</code>.</li>
+        <li>Open your DAW. Tether is listed under Collingwood Cymbals.</li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+<section id="tether-3d-sec">
+  <div class="wrap">
+    <div class="plug" id="tether-3d">
+      <div class="plug-text">
+        <div class="plug-head"><h2>Tether 3D</h2></div>
+        <p class="one">Draw a movement in a block, in 3D.</p>
+        <p>The same idea as Tether, in three dimensions. The palette holds a block: draw, right-drag to turn the block, and draw again. The line carries on in the new direction.</p>
+        <p>Let go and the drawing loops in time with your DAW. Three lanes turn where the dot is, or how fast your hand moved, into movement in the sound.</p>
+        <ul class="feat">
+          <li>A 3D block with three lanes: X, Y, Z or hand speed</li>
+          <li>Lanes move the filter, reverb, volume, pan, delay mix, feedback, delay time and width, each with its own range</li>
+          <li>Filter, reverb, DRIVE (saturation that follows the light) and a delay with ping pong and width</li>
+          <li>Loops in time with your DAW, over 1 to 16 bars</li>
+          <li>EXPORT IMAGE saves the drawing as a 4K picture; load it back in, sound and all</li>
+          <li>Turn, tilt and lens controls for the view</li>
+          <li>Tells you when an update is out</li>
+        </ul>
+      </div>
+      <div class="support">
+        <p>Tether 3D is free. If it's useful to you, you can support me on Patreon.</p>
+        <a class="btn" href="https://www.patreon.com/cymbalsamples" target="_blank" rel="noopener">Support me on Patreon</a>
+      </div>
+      <div class="shots">
+        <div><img src="/plugins/img/Tether-3D-1.0-window.jpg" width="900" height="614" alt="The Tether 3D window with a drawing in the block" loading="lazy"></div>
+      </div>
+    </div>
+
+    <div class="dl2">
+      <div class="card">
+        <h3>Tether 3D for Windows</h3>
+        <div class="meta">Version 1.0 · VST3 · 64-bit · Windows 10 or 11 · 7.4 MB</div>
+        <p>For Reaper, Ableton Live, Cubase, Studio One, FL Studio, Bitwig and other VST3 hosts.</p>
+        <a class="btn" href="https://github.com/CollingwoodCymbals/cymbalsamples/releases/download/tether-3d-1.0/Tether-3D-1.0-Windows.zip" download>Download for Windows</a>
+      </div>
+      <div class="card">
+        <h3>Tether 3D for Mac</h3>
+        <div class="meta">Version 1.0 · AU + VST3 · Apple silicon &amp; Intel · macOS 10.15+ · 8.1 MB</div>
+        <p>Audio Unit for Logic Pro and GarageBand, plus a VST3 for other hosts. Signed and notarised by Apple.</p>
+        <a class="btn" href="https://github.com/CollingwoodCymbals/cymbalsamples/releases/download/tether-3d-1.0/Tether-3D-1.0-Mac.zip" download>Download for Mac</a>
+      </div>
+    </div>
+    <p class="upd">Pro Tools (AAX) versions are coming soon.</p>
+    <p class="upd"><a href="/downloads/Tether-3D-1.0-Manual.pdf">Read the Tether 3D manual (PDF)</a>. It's also inside both downloads.</p>
+
+    <details class="inst">
+      <summary>How to install</summary>
+      <h4>Windows</h4>
+      <ol class="steps">
+        <li>Unzip the download.</li>
+        <li>Copy the <code>Tether 3D.vst3</code> folder into your VST3 folder. The usual one is <code>C:\Program Files\Common Files\VST3</code></li>
+        <li>Rescan plug-ins in your DAW. Tether 3D is listed under Collingwood Cymbals.</li>
+      </ol>
+      <h4>Mac</h4>
+      <ol class="steps">
+        <li>Unzip the download.</li>
+        <li>In Finder choose Go › Go to Folder… and paste <code>~/Library/Audio/Plug-Ins/Components</code>, then drag <code>Tether 3D.component</code> in. For VST3 hosts, put <code>Tether 3D.vst3</code> in <code>~/Library/Audio/Plug-Ins/VST3</code>.</li>
+        <li>Open your DAW. Tether 3D is listed under Collingwood Cymbals.</li>
+      </ol>
+    </details>
   </div>
 </section>
 
