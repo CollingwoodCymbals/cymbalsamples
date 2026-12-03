@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tether and Tether 3D · free drawing plug-ins · Cymbal Samples</title>
+<meta name="description" content="Tether and Tether 3D: free plug-ins for Windows and Mac. Draw a movement with the mouse and it moves your sound in time. Plus a drawing maker: type words or upload a picture and load it straight in.">
+<link rel="canonical" href="https://cymbalsamples.com/tether/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#141210; --panel:#1d1a17; --line:#3a332c;
+  --text:#ece6dc; --muted:#a59a8b; --bronze:#c99a55; --bronze2:#e7c48a;
+  --amber:#f0a640; --green:#5cc46b; --red:#ff5a4a;
+  --dev:#2b2b2e; --dev2:#232326; --devline:#3d3d42; --devtext:#d9d6d0; --devmut:#8d8a85;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--bronze2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.spaced{font-family:Oswald,sans-serif;letter-spacing:.32em;text-transform:uppercase}
+header{position:sticky;top:0;z-index:20;background:rgba(20,18,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;min-height:62px}
+.logo{color:var(--text);text-decoration:none;font-size:15px;display:flex;align-items:center;gap:12px}
+.logo img{height:30px;width:auto}
+nav{display:flex;gap:22px;margin-left:auto;font-size:14px}
+nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--text)}
+nav a[aria-current]{color:var(--text)}
+@media(max-width:860px){header .wrap{flex-wrap:wrap;gap:0 24px;padding-top:12px}nav{order:3;width:100%;margin:0;padding:10px 0 12px;gap:8px 18px;font-size:13px;flex-wrap:wrap}}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--bronze);color:#1a140c;border:0;border-radius:6px;padding:13px 22px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--bronze2)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--bronze)}
+.btn small{font-weight:400;opacity:.75}
+
+/* hero */
+.hero{padding:64px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.kicker{color:var(--bronze);font-size:12px;margin-bottom:14px}
+h1{font:500 clamp(38px,5.4vw,62px)/1.04 Oswald,sans-serif;margin:0 0 20px;letter-spacing:.01em}
+h1 em{font-style:normal;color:var(--bronze2)}
+sup.fr{font-size:.6em;vertical-align:.55em;line-height:0;margin-left:1px}
+.lead{font-size:18px;color:#d6cec2;max-width:560px}
+.hero-list{margin:0 0 22px;padding-left:20px;color:#d6cec2;font-size:16px;line-height:1.7;max-width:560px}
+.free-tag{display:inline-block;background:#24301f;color:#a9e39c;border:1px solid #3c5a33;border-radius:20px;padding:3px 12px;font-size:13px;margin-bottom:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 14px}
+.fine{font-size:13px;color:var(--muted)}
+.hero-img{border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);border:1px solid #000}
+.hero-img img{display:block;width:100%;height:auto}
+
+section{padding:64px 0;border-top:1px solid var(--line)}
+.sec-head{max-width:720px;margin-bottom:34px}
+.sec-head .spaced{color:var(--bronze);font-size:12px}
+h2{font:500 clamp(28px,3.6vw,40px)/1.15 Oswald,sans-serif;margin:8px 0 12px}
+.sec-head p{color:#cfc7bb;margin:0}
+/* downloads */
+.dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.dl-grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column}
+.card h3{font:500 22px Oswald,sans-serif;margin:0 0 4px;letter-spacing:.02em}
+.card .meta{font-size:13px;color:var(--muted);margin-bottom:12px}
+.card p{font-size:15px;color:#cfc7bb;margin:0 0 16px}
+.card .btn{margin-top:auto;justify-content:center}
+.steps{font-size:14px;color:#cfc7bb;margin:0 0 16px;padding-left:18px}
+.steps li{margin-bottom:6px}
+code{font-family:'IBM Plex Mono',monospace;font-size:12.5px;background:#0e0d0c;border:1px solid var(--line);border-radius:4px;padding:1px 6px;word-break:break-all}
+details.inst{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+details.inst summary{cursor:pointer;font-weight:600}
+details.inst h4{margin:16px 0 6px;font:500 17px Oswald,sans-serif;letter-spacing:.04em}
+.upd{color:var(--muted);font-size:14px;margin:4px 0 14px}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
+section.top{border-top:0;padding-top:48px}
+#more{border-top:0;padding-top:0}
+section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px solid var(--line);max-width:none}
+.plug{display:grid;grid-template-columns:1.25fr 1fr;grid-template-areas:"text shots" "support shots";grid-template-rows:auto 1fr;gap:0 48px;align-items:start}
+.plug-text{grid-area:text}.plug .support{grid-area:support}.shots{grid-area:shots}
+#column .shots img{max-width:380px}
+#strata .shots img,#groan .shots img,#sediment .shots img,#tremor .shots img{max-width:460px}
+#strata,#mono,#groan,#sediment,#tremor,#lantern{scroll-margin-top:80px}
+#tremor-sec{border-top:1px solid var(--line)}
+#strata-sec{border-top:1px solid var(--line)}
+.plug + .dl2 + .upd{margin-top:14px}
+@media(max-width:900px){.plug{grid-template-columns:1fr;grid-template-areas:"text" "shots" "support";grid-template-rows:auto;gap:0}.shots{margin:4px 0 8px}}
+@media(max-width:900px){.plug{display:flex;flex-direction:column}.plug-text{display:contents}.plug-text>*{order:4}.plug-text>.plug-head{order:1}.plug-text>.one{order:2}.plug .shots{order:3;margin:6px 0 18px}.plug .support{order:5}}
+@media(max-width:700px){section{padding:44px 0}section.top{padding-top:32px}section.top .sec-head{margin-bottom:26px;padding-bottom:20px}}
+.plug-head{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.plug-head img{width:64px;height:64px;border-radius:14px}
+.plug-head h2{margin:0}
+.one{font-size:18px;color:#d6cec2;margin:0 0 16px}
+.plug p{color:#cfc7bb}
+.feat{color:#cfc7bb;padding-left:20px;margin:0 0 18px}
+.shots{display:grid;gap:14px}
+.shots img{width:100%;max-width:400px;height:auto;display:block;border-radius:8px;border:1px solid #000;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.cap{font-size:13px;color:var(--muted);margin-top:4px}
+.dl2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+@media(max-width:700px){.dl2{grid-template-columns:1fr}}
+.support{margin-top:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.support p{margin:0;color:#cfc7bb;flex:1 1 240px}
+.soon{margin-top:0;border:1px dashed var(--line);border-radius:10px;padding:28px 22px;text-align:center;color:var(--muted)}
+.soon h3{font:500 22px Oswald,sans-serif;color:var(--text);margin:0 0 6px;letter-spacing:.02em}
+.soon p{margin:0 0 16px}
+.vid{position:relative;max-width:460px;border-radius:8px;overflow:hidden;border:1px solid #000;box-shadow:0 20px 50px rgba(0,0,0,.5);background:#000}
+.vid video{display:block;width:100%;height:auto}
+.vid-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(10,8,6,.35);border:0;cursor:pointer;color:var(--text);font:600 15px Inter,sans-serif}
+.vid-play:hover{background:rgba(10,8,6,.2)}
+.vid-btn{width:84px;height:84px;border-radius:50%;background:var(--bronze);box-shadow:0 8px 30px rgba(0,0,0,.6);position:relative}
+.vid-btn::after{content:"";position:absolute;left:34px;top:26px;border-left:26px solid #1a140c;border-top:16px solid transparent;border-bottom:16px solid transparent}
+.vid-play:hover .vid-btn{background:var(--bronze2)}
+.vid-label{background:rgba(10,8,6,.8);padding:7px 14px;border-radius:20px}
+.vid.on .vid-play{display:none}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:1000px){.pick{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){.pick{grid-template-columns:1fr 1fr}}
+.pick-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 16px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--text)}
+.pick-card:hover{border-color:var(--bronze)}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.cats button{background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:7px 16px;font:500 15px Inter,sans-serif;cursor:pointer}
+.cats button:hover{border-color:var(--bronze)}
+.cats button[aria-pressed="true"]{background:var(--bronze);border-color:var(--bronze);color:#14110d}
+.pick-card[hidden]{display:none}
+.pick-card img{width:56px;height:56px;border-radius:12px;margin-bottom:6px}
+.pick-name{font:500 22px Oswald,sans-serif;letter-spacing:.02em}
+.pick-one{font-size:14px;color:#cfc7bb;flex:1}
+.pick-price{font-weight:600;color:var(--bronze2);font-size:15px;margin-top:6px}
+.pick-price.free{color:#a9e39c}
+.bundle{margin:0 0 18px;background:var(--panel);border:1px solid var(--bronze);border-radius:10px;padding:16px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.bundle img{width:84px;height:84px;border-radius:10px;flex:none}
+.bundle-text{flex:1 1 260px}
+.bundle-text h3{font:500 24px Oswald,sans-serif;letter-spacing:.02em;margin:0 0 4px}
+.bundle-text p{margin:0;color:#cfc7bb;font-size:15px}
+.bundle-text s{color:var(--muted)}
+.pick-note{margin:18px 0 0;font-size:14px;color:var(--muted)}
+.pick-note a{color:var(--bronze2)}
+#groan-sec{border-top:1px solid var(--line)}
+.soon-btn{opacity:.6;cursor:default}
+.new-tag{font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--bronze);color:#1a140c;border-radius:4px;padding:2px 6px;vertical-align:middle;margin-left:4px}
+.signup{margin-top:22px;border:1px solid #3a3128;border-radius:10px;padding:22px;display:grid;grid-template-columns:1fr 1.3fr;gap:18px;align-items:center}
+.signup p{margin:6px 0 0;color:#cfc7bb}
+.signup-row{display:flex;gap:10px}
+.signup input[type=email]{flex:1;min-width:0;background:#15110c;border:1px solid #4a3f33;border-radius:6px;color:var(--text);padding:12px 14px;font:15px Inter,sans-serif}
+.signup input[type=email]:focus{outline:2px solid var(--bronze);outline-offset:1px}
+.signup .signup-msg{grid-column:1/-1;margin:0;min-height:0;font-size:14px;color:var(--bronze2)}
+.signup .signup-msg:empty{display:none}
+.signup-hero{grid-template-columns:1fr;gap:12px;padding:18px;margin-top:24px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:700px){.signup{grid-template-columns:1fr}.signup-row{flex-direction:column}.signup .btn{justify-content:center}}
+.pick-card{padding:0!important;overflow:visible;border:0!important;background:none!important;gap:0!important}
+.pick-card .stage{display:block;position:relative;z-index:0;margin-bottom:-18%}
+.pick-card .stage img{display:block;width:100%;height:auto;margin:0;border-radius:0;transition:transform .25s}
+.pick-card .pick-price{visibility:hidden}
+.pick-card .info{position:relative;z-index:1;display:flex;flex-direction:column;gap:6px;flex:1;border:0;padding:14px 16px 0}
+.pick-card:hover .stage img{transform:translateY(-3px)}
+.pick{grid-template-columns:repeat(3,1fr)!important;row-gap:44px!important;column-gap:22px!important}
+@media(max-width:900px){.pick{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:560px){.pick{grid-template-columns:1fr!important}}
+</style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zn9xztmfoq");
+</script>
+<style>
+.maker-sec{padding:40px 0 64px;border-top:1px solid var(--line)}
+.maker-sec h2{font-family:Oswald,sans-serif;font-weight:500;letter-spacing:.04em;font-size:34px;margin:0 0 8px}
+.maker-sec p.lead{color:var(--muted);max-width:760px;margin:0 0 20px}
+.maker-frame{width:100%;height:1180px;border:1px solid var(--line);border-radius:10px;background:#0b0a09;display:block}
+@media(max-width:860px){.maker-frame{height:1700px}}
+.tether-top{padding:48px 0 8px}
+.tether-top h1{font-family:Oswald,sans-serif;font-weight:500;font-size:44px;margin:0 0 6px}
+.tether-top p{color:var(--muted);max-width:760px;margin:0 0 18px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="/" class="logo spaced"><img src="/logo.png" alt="">Cymbal Samples</a>
+    <nav>
+      <a href="/">Alloy</a>
+      <a href="/#alloy-web">Play it</a>
+      <a href="/#download">Download</a>
+      <a href="/#recording">How it was recorded</a>
+      <a href="/plugins/" aria-current="page">Plug-ins</a>
+      <a href="https://www.patreon.com/cymbalsamples">Patreon</a>
+    </nav>
+  </div>
+</header>
+
+<section class="tether-top">
+  <div class="wrap">
+    <h1>Tether and Tether 3D</h1>
+    <p>Two free plug-ins for Windows and Mac. Draw with the mouse and the drawing moves your sound, in time with your track. Pro Tools (AAX) versions are coming soon.</p>
+    <p><a class="btn" href="#tether">Tether</a> <a class="btn" href="#tether-3d">Tether 3D</a> <a class="btn ghost" href="#maker">Make a drawing</a></p>
+  </div>
+</section>
+
+<section id="tether-sec">
+  <div class="wrap">
+    <div class="plug" id="tether">
+      <div class="plug-text">
+        <div class="plug-head"><h2>Tether</h2></div>
+        <p class="one">Draw a movement and it plays in time.</p>
+        <p>Hold the mouse button in the palette and move. A dot follows at one steady speed, however fast or slow your hand goes, and its path is the drawing. The trail glows bright where your hand moved fast and faint where it moved slowly, like neon.</p>
+        <p>Let go and the drawing loops in time with your DAW. Two lanes turn where the dot is, or how fast your hand moved, into movement in the sound.</p>
+        <ul class="feat">
+          <li>A flat 16:9 palette with two lanes: X, Y or hand speed</li>
+          <li>Lanes move the filter, reverb, volume, pan, delay mix, feedback, delay time and width, each with its own range</li>
+          <li>Filter, reverb, DRIVE (saturation that follows the light) and a delay with ping pong and width</li>
+          <li>Loops in time with your DAW, over 1 to 16 bars</li>
+          <li>EXPORT IMAGE saves the drawing as a 4K picture; load it back in, sound and all</li>
+          <li>Turn, zoom and spin the drawing in time; REPEAT grows copies of it out of the middle</li>
+          <li>Tells you when an update is out</li>
+        </ul>
+      </div>
+      <div class="support">
+        <p>Tether is free. If it's useful to you, you can support me on Patreon.</p>
+        <a class="btn" href="https://www.patreon.com/cymbalsamples" target="_blank" rel="noopener">Support me on Patreon</a>
+      </div>
+      <div class="shots">
+        <div><img src="/plugins/img/Tether-1.0-window.jpg" width="900" height="743" alt="The Tether window with a drawing in the palette" loading="lazy"></div>
+      </div>
+    </div>
+
+    <div class="dl2">
+      <div class="card">
+        <h3>Tether for Windows</h3>
+        <div class="meta">Version 1.0 · VST3 · 64-bit · Windows 10 or 11 · 6.2 MB</div>
+        <p>For Reaper, Ableton Live, Cubase, Studio One, FL Studio, Bitwig and other VST3 hosts.</p>
+        <a class="btn" href="https://github.com/CollingwoodCymbals/cymbalsamples/releases/download/tether-1.0/Tether-1.0-Windows.zip" download>Download for Windows</a>
+      </div>
+      <div class="card">
+        <h3>Tether for Mac</h3>
+        <div class="meta">Version 1.0 · AU + VST3 · Apple silicon &amp; Intel · macOS 10.15+ · 6.8 MB</div>
+        <p>Audio Unit for Logic Pro and GarageBand, plus a VST3 for other hosts. Signed and notarised by Apple.</p>
+        <a class="btn" href="https://github.com/CollingwoodCymbals/cymbalsamples/releases/download/tether-1.0/Tether-1.0-Mac.zip" download>Download for Mac</a>
+      </div>
+    </div>
+    <p class="upd">Pro Tools (AAX) versions are coming soon.</p>
+    <p class="upd"><a href="/downloads/Tether-1.0-Manual.pdf">Read the Tether manual (PDF)</a>. It's also inside both downloads.</p>
+
+    <details class="inst">
+      <summary>How to install</summary>
+      <h4>Windows</h4>
+      <ol class="steps">
+        <li>Unzip the download.</li>
+        <li>Copy the <code>Tether.vst3</code> folder into your VST3 folder. The usual one is <code>C:\Program Files\Common Files\VST3</code></li>
+        <li>Rescan plug-ins in your DAW. Tether is listed under Collingwood Cymbals.</li>
+      </ol>
+      <h4>Mac</h4>
+      <ol class="steps">
+        <li>Unzip the download.</li>
+        <li>In Finder choose Go › Go to Folder… and paste <code>~/Library/Audio/Plug-Ins/Components</code>, then drag <code>Tether.component</code> in. For VST3 hosts, put <code>Tether.vst3</code> in <code>~/Library/Audio/Plug-Ins/VST3</code>.</li>
+        <li>Open your DAW. Tether is listed under Collingwood Cymbals.</li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+<section id="tether-3d-sec">
+  <div class="wrap">
+    <div class="plug" id="tether-3d">
+      <div class="plug-text">
+        <div class="plug-head"><h2>Tether 3D</h2></div>
+        <p class="one">Draw a movement in a block, in 3D.</p>
+        <p>The same idea as Tether, in three dimensions. The palette holds a block: draw, right-drag to turn the block, and draw again. The line carries on in the new direction.</p>
+        <p>Let go and the drawing loops in time with your DAW. Three lanes turn where the dot is, or how fast your hand moved, into movement in the sound.</p>
+        <ul class="feat">
+          <li>A 3D block with three lanes: X, Y, Z or hand speed</li>
+          <li>Lanes move the filter, reverb, volume, pan, delay mix, feedback, delay time and width, each with its own range</li>
+          <li>Filter, reverb, DRIVE (saturation that follows the light) and a delay with ping pong and width</li>
+          <li>Loops in time with your DAW, over 1 to 16 bars</li>
+          <li>EXPORT IMAGE saves the drawing as a 4K picture; load it back in, sound and all</li>
+          <li>Turn, tilt and lens controls for the view</li>
+          <li>Tells you when an update is out</li>
+        </ul>
+      </div>
+      <div class="support">
+        <p>Tether 3D is free. If it's useful to you, you can support me on Patreon.</p>
+        <a class="btn" href="https://www.patreon.com/cymbalsamples" target="_blank" rel="noopener">Support me on Patreon</a>
+      </div>
+      <div class="shots">
+        <div><img src="/plugins/img/Tether-3D-1.0-window.jpg" width="900" height="614" alt="The Tether 3D window with a drawing in the block" loading="lazy"></div>
+      </div>
+    </div>
+
+    <div class="dl2">
+      <div class="card">
+        <h3>Tether 3D for Windows</h3>
+        <div class="meta">Version 1.0 · VST3 · 64-bit · Windows 10 or 11 · 7.4 MB</div>
+        <p>For Reaper, Ableton Live, Cubase, Studio One, FL Studio, Bitwig and other VST3 hosts.</p>
+        <a class="btn" href="https://github.com/CollingwoodCymbals/cymbalsamples/releases/download/tether-3d-1.0/Tether-3D-1.0-Windows.zip" download>Download for Windows</a>
+      </div>
+      <div class="card">
+        <h3>Tether 3D for Mac</h3>
+        <div class="meta">Version 1.0 · AU + VST3 · Apple silicon &amp; Intel · macOS 10.15+ · 8.1 MB</div>
+        <p>Audio Unit for Logic Pro and GarageBand, plus a VST3 for other hosts. Signed and notarised by Apple.</p>
+        <a class="btn" href="https://github.com/CollingwoodCymbals/cymbalsamples/releases/download/tether-3d-1.0/Tether-3D-1.0-Mac.zip" download>Download for Mac</a>
+      </div>
+    </div>
+    <p class="upd">Pro Tools (AAX) versions are coming soon.</p>
+    <p class="upd"><a href="/downloads/Tether-3D-1.0-Manual.pdf">Read the Tether 3D manual (PDF)</a>. It's also inside both downloads.</p>
+
+    <details class="inst">
+      <summary>How to install</summary>
+      <h4>Windows</h4>
+      <ol class="steps">
+        <li>Unzip the download.</li>
+        <li>Copy the <code>Tether 3D.vst3</code> folder into your VST3 folder. The usual one is <code>C:\Program Files\Common Files\VST3</code></li>
+        <li>Rescan plug-ins in your DAW. Tether 3D is listed under Collingwood Cymbals.</li>
+      </ol>
+      <h4>Mac</h4>
+      <ol class="steps">
+        <li>Unzip the download.</li>
+        <li>In Finder choose Go › Go to Folder… and paste <code>~/Library/Audio/Plug-Ins/Components</code>, then drag <code>Tether 3D.component</code> in. For VST3 hosts, put <code>Tether 3D.vst3</code> in <code>~/Library/Audio/Plug-Ins/VST3</code>.</li>
+        <li>Open your DAW. Tether 3D is listed under Collingwood Cymbals.</li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+
+<section class="maker-sec" id="maker">
+  <div class="wrap">
+    <h2>Make a drawing</h2>
+    <p class="lead">Type a word or upload a picture and turn it into a drawing for Tether or Tether 3D. Download the PNG, then click IMPORT IMAGE in the plug-in, or drag the picture onto the panel. It plays straight away. Everything happens in your browser, and nothing is uploaded anywhere.</p>
+    <iframe class="maker-frame" src="/tether-maker/" title="Tether drawing maker" ></iframe>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="spaced" style="color:var(--bronze2)">Cymbal Samples</div>
+    <div><a href="/">Alloy</a> · <a href="/plugins/">Plug-ins</a> · <a href="/plugins/#signup">Mailing list</a> · <a href="https://www.patreon.com/cymbalsamples">Patreon</a></div>
+    <div>cymbalsamples.com · a <a href="https://www.collingwoodcymbals.com">Collingwood Cymbals</a> project · Bristol, England</div>
+    <div>The plug-ins and the example hits are free to use in your own music. Please don't resell or share the files themselves.</div>
+  </div>
+</footer>
+
+<script>
+['strata-vid','groan-vid','sediment-vid','tremor-vid','lantern-vid'].forEach(function(id){var w=document.getElementById(id);if(!w)return;var v=w.querySelector('video'),b=w.querySelector('.vid-play');
+b.addEventListener('click',function(){w.classList.add('on');v.controls=true;v.play();});});
+</script>
+<script>
+  document.querySelectorAll('form.signup').forEach(function(f){var m=f.querySelector('.signup-msg'),b=f.querySelector('button');
+    var URL='https://script.google.com/macros/s/AKfycbziMXN00jlaeEnPqM-qGa2vjsH4LGya5F792Y2qFuXh-fFmuoRN1gtI-om0oOCkOMgD/exec';
+    f.addEventListener('submit',function(e){e.preventDefault();var em=f.email.value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){m.textContent='Please enter a valid email address.';return;}
+      b.disabled=true;m.textContent='Sending...';
+      var d=new URLSearchParams({email:em,website:f.website.value,source:'cymbalsamples.com',list:'plugins'});
+      fetch(URL,{method:'POST',mode:'no-cors',body:d}).then(function(){f.querySelector('.signup-row').remove();m.textContent="Thanks, you're on the list.";})
+      .catch(function(){b.disabled=false;m.textContent='That didn\'t go through. Please try again.';});});});
+</script>
+<script>
+document.querySelectorAll('.cats button').forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.f;
+document.querySelectorAll('.cats button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+document.querySelectorAll('.pick-card').forEach(function(c){c.hidden=!(f==='all'||c.dataset.cat===f)});});});
+</script>
+<script>
+(function(){var f=document.querySelector('.maker-frame');if(!f)return;
+function fit(){try{var d=f.contentDocument;if(d&&d.documentElement){f.style.height=(d.documentElement.scrollHeight+4)+'px';}}catch(e){}}
+f.addEventListener('load',function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.documentElement);}catch(e){setInterval(fit,1000);}});
+window.addEventListener('resize',fit);})();
+</script>
+</body>
+</html>
