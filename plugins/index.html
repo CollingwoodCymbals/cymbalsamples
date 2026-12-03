@@ -18,6 +18,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+.plug,section{scroll-margin-top:72px}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--bronze2)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
@@ -113,6 +114,15 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
 .vid-play:hover .vid-btn{background:var(--bronze2)}
 .vid-label{background:rgba(10,8,6,.8);padding:7px 14px;border-radius:20px}
 .vid.on .vid-play{display:none}
+.vid.yt{max-width:460px;aspect-ratio:16/9;margin-bottom:14px}
+.vid.yt img{width:100%;height:100%;object-fit:cover;display:block;max-width:none;border:0;border-radius:0;box-shadow:none}
+.vid.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.draw-link{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:14px 0 18px}
+.draw-link .btn{padding:9px 16px}
+.totop{margin:26px 0 0;text-align:right}
+.totop .btn{padding:8px 14px;font-size:14px}
+html{scroll-behavior:smooth}
+.plug,section{scroll-margin-top:72px}
 .pick{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 @media(max-width:1000px){.pick{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:760px){.pick{grid-template-columns:1fr 1fr}}
@@ -206,8 +216,8 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
       <button type="button" data-f="utilities" aria-pressed="false">Utilities</button>
     </div>
     <div class="pick">
-      <a class="pick-card" data-cat="effects" href="/tether/"><span class="stage"><img src="/plugins/img/float/tether.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Tether <span class="new-tag">New</span></span><span class="pick-one">Draw a movement and it plays in time</span><span class="pick-price free">Free</span></span></a>
-      <a class="pick-card" data-cat="effects" href="/tether/#tether-3d"><span class="stage"><img src="/plugins/img/float/tether-3d.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Tether 3D <span class="new-tag">New</span></span><span class="pick-one">Draw a movement in a block, in 3D</span><span class="pick-price free">Free</span></span></a>
+      <a class="pick-card" data-cat="effects" href="/plugins/#tether"><span class="stage"><img src="/plugins/img/float/tether.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Tether <span class="new-tag">New</span></span><span class="pick-one">Draw a movement and it plays in time</span><span class="pick-price free">Free</span></span></a>
+      <a class="pick-card" data-cat="effects" href="/plugins/#tether-3d"><span class="stage"><img src="/plugins/img/float/tether-3d.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Tether 3D <span class="new-tag">New</span></span><span class="pick-one">Draw a movement in a block, in 3D</span><span class="pick-price free">Free</span></span></a>
       <a class="pick-card" data-cat="effects" href="/plugins/#hammerplate"><span class="stage"><img src="/plugins/img/float/hammerplate.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Hammerplate <span class="new-tag">New</span></span><span class="pick-one">A cymbal reverb: a cymbal sample becomes the reverb</span><span class="pick-price free">Free</span></span></a>
       <a class="pick-card" data-cat="utilities" href="/plugins/#haze"><span class="stage"><img src="/plugins/img/float/haze.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Haze <span class="new-tag">New</span></span><span class="pick-one">A picture of your mix, like light on a stage</span><span class="pick-price free">Free</span></span></a>
       <a class="pick-card" data-cat="effects" href="/plugins/#tremor"><span class="stage"><img src="/plugins/img/float/tremor.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Tremor</span><span class="pick-one">A tremolo you shape like an EQ</span><span class="pick-price free">Free</span></span></a>
@@ -253,12 +263,17 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
           <li>Turn, zoom and spin the drawing in time; REPEAT grows copies of it out of the middle</li>
           <li>Tells you when an update is out</li>
         </ul>
+        <p class="draw-link">Type a word or pick a picture and turn it into a drawing for Tether. <a class="btn ghost" href="/tether/#maker">Make a drawing</a></p>
       </div>
       <div class="support">
         <p>Tether is free. If it's useful to you, you can support me on Patreon.</p>
         <a class="btn" href="https://www.patreon.com/cymbalsamples" target="_blank" rel="noopener">Support me on Patreon</a>
       </div>
       <div class="shots">
+        <div class="vid yt" data-id="tt6YQBftuec">
+          <img src="https://i.ytimg.com/vi/tt6YQBftuec/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+          <button class="vid-play" type="button" aria-label="Play the Tether and Tether 3D video"><span class="vid-btn"></span><span class="vid-label">Watch Tether and Tether 3D · sound on</span></button>
+        </div>
         <div><img src="/plugins/img/Tether-1.0-window.jpg" width="900" height="743" alt="The Tether window with a drawing in the palette" loading="lazy"></div>
       </div>
     </div>
@@ -295,6 +310,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
         <li>Open your DAW. Tether is listed under Collingwood Cymbals.</li>
       </ol>
     </details>
+    <p class="totop"><a class="btn ghost" href="#plugins-top">&uarr; Back to top</a></p>
   </div>
 </section>
 
@@ -315,12 +331,17 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
           <li>Turn, tilt and lens controls for the view</li>
           <li>Tells you when an update is out</li>
         </ul>
+        <p class="draw-link">Type a word or pick a picture and turn it into a drawing for Tether 3D. <a class="btn ghost" href="/tether/#maker">Make a drawing</a></p>
       </div>
       <div class="support">
         <p>Tether 3D is free. If it's useful to you, you can support me on Patreon.</p>
         <a class="btn" href="https://www.patreon.com/cymbalsamples" target="_blank" rel="noopener">Support me on Patreon</a>
       </div>
       <div class="shots">
+        <div class="vid yt" data-id="tt6YQBftuec">
+          <img src="https://i.ytimg.com/vi/tt6YQBftuec/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+          <button class="vid-play" type="button" aria-label="Play the Tether and Tether 3D video"><span class="vid-btn"></span><span class="vid-label">Watch Tether and Tether 3D · sound on</span></button>
+        </div>
         <div><img src="/plugins/img/Tether-3D-1.0-window.jpg" width="900" height="614" alt="The Tether 3D window with a drawing in the block" loading="lazy"></div>
       </div>
     </div>
@@ -357,6 +378,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
         <li>Open your DAW. Tether 3D is listed under Collingwood Cymbals.</li>
       </ol>
     </details>
+    <p class="totop"><a class="btn ghost" href="#plugins-top">&uarr; Back to top</a></p>
   </div>
 </section>
 
@@ -418,6 +440,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
         <li>Open your DAW. Hammerplate is listed under Collingwood Cymbals.</li>
       </ol>
     </details>
+    <p class="totop"><a class="btn ghost" href="#plugins-top">&uarr; Back to top</a></p>
   </div>
 </section>
 
@@ -478,6 +501,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
         <li>Open your DAW. Haze is listed under Collingwood Cymbals.</li>
       </ol>
     </details>
+    <p class="totop"><a class="btn ghost" href="#plugins-top">&uarr; Back to top</a></p>
   </div>
 </section>
 
@@ -527,6 +551,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
       </div>
     </div>
     <p class="upd"><a href="/downloads/Tremor-1.0-Manual.pdf">Read the Tremor manual (PDF)</a>. It's also inside both downloads.</p>
+    <p class="totop"><a class="btn ghost" href="#plugins-top">&uarr; Back to top</a></p>
   </div>
 </section>
 
@@ -577,6 +602,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
         <li>Open your DAW. Kestrel is listed under Collingwood Cymbals.</li>
       </ol>
     </details>
+    <p class="totop"><a class="btn ghost" href="#plugins-top">&uarr; Back to top</a></p>
   </div>
 </section>
 
@@ -635,6 +661,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
         <li>Open your DAW. Column is listed under Collingwood Cymbals.</li>
       </ol>
     </details>
+    <p class="totop"><a class="btn ghost" href="#plugins-top">&uarr; Back to top</a></p>
   </div>
 </section>
 
@@ -685,6 +712,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
       </div>
     </div>
     <p class="upd">One purchase includes both versions. MIDI out works in VST3 hosts (Logic doesn't take MIDI from an instrument). <a href="/downloads/Lantern-1.0-Manual.pdf">Read the Lantern manual (PDF)</a>. It's also inside both downloads.</p>
+    <p class="totop"><a class="btn ghost" href="#plugins-top">&uarr; Back to top</a></p>
   </div>
 </section>
 
@@ -735,6 +763,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
     </div>
     <p class="upd"><a href="/downloads/Sediment-1.0-Manual.pdf">Read the Sediment manual (PDF)</a>. It's also inside both downloads.</p>
 
+    <p class="totop"><a class="btn ghost" href="#plugins-top">&uarr; Back to top</a></p>
   </div>
 </section>
 
@@ -802,6 +831,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
         <li>Open your DAW. In Logic it's under Audio Units › Collingwood › Strata.</li>
       </ol>
     </details>
+    <p class="totop"><a class="btn ghost" href="#plugins-top">&uarr; Back to top</a></p>
   </div>
 </section>
 
@@ -853,6 +883,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
       </div>
     </div>
     <p class="upd"><a href="/downloads/Groan-1.1-Manual.pdf">Read the Groan manual (PDF)</a>. It's also inside both downloads.</p>
+    <p class="totop"><a class="btn ghost" href="#plugins-top">&uarr; Back to top</a></p>
   </div>
 </section>
 
@@ -909,6 +940,7 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
       </ol>
     </details>
 
+    <p class="totop"><a class="btn ghost" href="#plugins-top">&uarr; Back to top</a></p>
   </div>
 </section>
 
@@ -949,6 +981,12 @@ b.addEventListener('click',function(){w.classList.add('on');v.controls=true;v.pl
 document.querySelectorAll('.cats button').forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.f;
 document.querySelectorAll('.cats button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
 document.querySelectorAll('.pick-card').forEach(function(c){c.hidden=!(f==='all'||c.dataset.cat===f)});});});
+</script>
+<script>
+document.querySelectorAll('.vid.yt').forEach(function(w){w.querySelector('.vid-play').addEventListener('click',function(){
+  var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+w.dataset.id+'?autoplay=1&rel=0';
+  f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.title='Tether and Tether 3D video';
+  w.appendChild(f);w.classList.add('on');},{once:true});});
 </script>
 </body>
 </html>
