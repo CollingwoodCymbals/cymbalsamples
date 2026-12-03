@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tether drawing maker · Cymbal Samples</title>
+<meta name="description" content="Type something or upload a picture and turn it into a drawing you can load into Tether or Tether 3D.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500&family=Caveat:wght@500;700&family=Archivo+Black&family=Source+Serif+4:wght@500;700&family=Comfortaa:wght@500;700&family=IBM+Plex+Mono:wght@500&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141210;--panel:#1d1a17;--line:#3a332c;--text:#ece6dc;--muted:#a59a8b;--bronze:#c99a55;--bronze2:#e7c48a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--bronze2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.spaced{font-family:Oswald,sans-serif;letter-spacing:.32em;text-transform:uppercase}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;min-height:62px}
+.logo{color:var(--text);text-decoration:none;font-size:15px;display:flex;align-items:center;gap:12px}
+.logo img{height:30px;width:auto}
+h1{font:500 34px/1.2 Oswald,sans-serif;letter-spacing:.04em;margin:40px 0 8px}
+.lead{color:var(--muted);max-width:720px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+label.h{display:block;font:500 12px Oswald,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+label.h:first-child{margin-top:0}
+textarea{width:100%;min-height:84px;background:#100e0c;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:10px;font:16px Inter,sans-serif;resize:vertical}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:#100e0c;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:7px 11px;font:500 14px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{color:#1a140c;background:var(--bronze);border-color:var(--bronze)}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:18px 0 4px}
+.or:before,.or:after{content:"";flex:1;border-top:1px solid var(--line)}
+.file{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.file input{display:none}
+.small{font-size:13px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--bronze);color:#1a140c;border:0;border-radius:6px;padding:12px 20px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--bronze2)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn[disabled]{opacity:.45;cursor:default}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.stage{background:#040406;border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
+.stage canvas{width:100%;height:100%;display:block}
+.status{min-height:24px;margin:10px 0 0;color:var(--muted);font-size:14px}
+.how{margin:40px 0 60px;color:var(--muted);max-width:760px}
+.how h2{font:500 20px Oswald,sans-serif;letter-spacing:.06em;color:var(--text);margin:0 0 8px}
+.how ol{padding-left:20px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/" class="logo spaced"><img src="/logo.png" alt="">Cymbal Samples</a></div></header>
+<main class="wrap">
+  <h1>Tether drawing maker</h1>
+  <p class="lead">Type something or upload a picture. It becomes one long drawn line you can load into Tether or Tether 3D with IMPORT IMAGE. Everything happens here in your browser, and nothing is uploaded anywhere.</p>
+  <div class="grid">
+    <div class="panel">
+      <label class="h" for="txt">Type something</label>
+      <textarea id="txt" maxlength="120" placeholder="Hello">Hello</textarea>
+      <label class="h">Lettering</label>
+      <div class="seg" id="font">
+        <button data-v="hand" aria-pressed="true">Handwriting</button>
+        <button data-v="script">Script</button>
+        <button data-v="block">Blocky</button>
+        <button data-v="serif">Classic</button>
+        <button data-v="round">Rounded</button>
+        <button data-v="mono">Typewriter</button>
+      </div>
+      <div class="or">or</div>
+      <label class="h">Upload a picture</label>
+      <div class="file">
+        <label class="btn ghost" for="pic">Choose picture</label>
+        <input type="file" id="pic" accept="image/*">
+        <span class="small" id="picname">Simple drawings work best. Photos get wild.</span>
+      </div>
+      <div class="seg" id="ptype" style="margin-top:10px">
+        <button data-v="drawing" aria-pressed="true">It's a drawing</button>
+        <button data-v="photo">It's a photo</button>
+      </div>
+      <label class="h">Which plug-in</label>
+      <div class="seg" id="dim">
+        <button data-v="2d" aria-pressed="true">Tether (2D)</button>
+        <button data-v="3d">Tether 3D</button>
+      </div>
+      <div id="depthbox" hidden>
+        <label class="h">Depth</label>
+        <div class="seg" id="depth">
+          <button data-v="arc" aria-pressed="true">Curve</button>
+          <button data-v="twist">Twist</button>
+          <button data-v="wave">Wave</button>
+          <button data-v="bright">From the picture</button>
+        </div>
+      </div>
+      <label class="h">Hand speed</label>
+      <div class="seg" id="feel">
+        <button data-v="natural" aria-pressed="true">Natural</button>
+        <button data-v="pulse">Pulsing</button>
+        <button data-v="swell">Swelling</button>
+        <button data-v="steady">Steady</button>
+      </div>
+      <div class="actions">
+        <button class="btn" id="go">Make drawing</button>
+        <button class="btn ghost" id="dl" disabled>Download PNG</button>
+      </div>
+      <p class="status" id="status"></p>
+    </div>
+    <div>
+      <div class="stage"><canvas id="view" width="1920" height="1080"></canvas></div>
+      <p class="small" style="margin-top:10px">The preview is what the PNG looks like. Inside the plug-in it plays in your track's time and colours, like any drawing you make yourself.</p>
+    </div>
+  </div>
+  <div class="how">
+    <h2>Loading it in</h2>
+    <ol>
+      <li>Download the PNG.</li>
+      <li>Open Tether or Tether 3D in your DAW and press IMPORT IMAGE.</li>
+      <li>Pick the file. The drawing loads with its sound, ready to play.</li>
+    </ol>
+    <p>Tether 3D drawings load in Tether too. The plug-ins are free at <a href="/plugins/">cymbalsamples.com/plugins</a>.</p>
+  </div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const state={font:'hand',ptype:'drawing',dim:'2d',depth:'arc',feel:'natural',img:null,src:'text'};
+for(const g of ['font','ptype','dim','depth','feel']){
+  $(g).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    for(const x of $(g).children)x.setAttribute('aria-pressed',x===b);state[g]=b.dataset.v;
+    if(g==='dim')$('depthbox').hidden=state.dim!=='3d';
+    if(g==='font')state.src='text';
+    if(g==='ptype'&&state.img)state.src='pic';
+    if(last)make();});
+}
+$('txt').addEventListener('input',()=>{state.src='text'});
+$('pic').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
+  const im=new Image();im.onload=()=>{state.img=im;state.src='pic';$('picname').textContent=f.name;make()};
+  im.onerror=()=>status("That picture couldn't be opened. Try a PNG or JPG.");
+  im.src=URL.createObjectURL(f);});
+const FONTS={hand:['700','Caveat'],script:['400','Pacifico'],block:['400','Archivo Black'],serif:['700','Source Serif 4'],round:['700','Comfortaa'],mono:['500','IBM Plex Mono']};
+function status(s){$('status').textContent=s}
+let last=null;
+
+// ---------- 1. a black and white mask
+const GW=960,GH=540;
+async function textMask(){
+  const t=$('txt').value.trim()||'Hello';const [w,fam]=FONTS[state.font];
+  try{await document.fonts.load(`${w} 100px "${fam}"`)}catch(e){}
+  const c=document.createElement('canvas');c.width=GW;c.height=GH;const x=c.getContext('2d');
+  x.fillStyle='#000';x.fillRect(0,0,GW,GH);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';
+  const words=t.split(/\s+/);let lines=[t];
+  const fit=(ls)=>{let s=400;x.font=`${w} ${s}px "${fam}"`;const mw=Math.max(...ls.map(l=>x.measureText(l).width));s=Math.min(s*GW*0.86/mw,GH*0.78/ls.length/1.15);return s};
+  let best=fit(lines);
+  for(let n=2;n<=4&&n<=words.length;n++){const per=Math.ceil(words.length/n);const ls=[];for(let i=0;i<words.length;i+=per)ls.push(words.slice(i,i+per).join(' '));const s=fit(ls);if(s>best*1.15){best=s;lines=ls}}
+  x.font=`${w} ${best}px "${fam}"`;const lh=best*1.15;
+  lines.forEach((l,i)=>x.fillText(l,GW/2,GH/2+(i-(lines.length-1)/2)*lh));
+  const d=x.getImageData(0,0,GW,GH).data;const m=new Uint8Array(GW*GH);for(let i=0;i<m.length;i++)m[i]=d[i*4]>127?1:0;return {m,lum:null};
+}
+function picMask(){
+  const im=state.img;const c=document.createElement('canvas');c.width=GW;c.height=GH;const x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,GW,GH);const s=Math.min(GW*0.92/im.width,GH*0.92/im.height);
+  const w=im.width*s,h=im.height*s;x.drawImage(im,(GW-w)/2,(GH-h)/2,w,h);
+  const d=x.getImageData(0,0,GW,GH).data;const g=new Float32Array(GW*GH);
+  for(let i=0;i<g.length;i++)g[i]=(0.3*d[i*4]+0.59*d[i*4+1]+0.11*d[i*4+2])/255;
+  const m=new Uint8Array(GW*GH);
+  if(state.ptype==='drawing'){
+    // Otsu threshold, ink is whatever is rarer
+    const hist=new Array(256).fill(0);for(const v of g)hist[Math.min(255,v*255|0)]++;
+    let sum=0;for(let i=0;i<256;i++)sum+=i*hist[i];let sB=0,wB=0,best=0,th=128;const N=g.length;
+    for(let i=0;i<256;i++){wB+=hist[i];if(!wB)continue;const wF=N-wB;if(!wF)break;sB+=i*hist[i];const mB=sB/wB,mF=(sum-sB)/wF;const v=wB*wF*(mB-mF)**2;if(v>best){best=v;th=i}}
+    let dark=0;for(const v of g)if(v*255<th)dark++;const inkDark=dark<N/2;
+    for(let i=0;i<N;i++)m[i]=((g[i]*255<th)===inkDark)?1:0;
+  }else{
+    const b=blur(g,GW,GH);const e=new Float32Array(GW*GH);
+    for(let y=1;y<GH-1;y++)for(let x0=1;x0<GW-1;x0++){const i=y*GW+x0;
+      const gx=b[i-GW+1]+2*b[i+1]+b[i+GW+1]-b[i-GW-1]-2*b[i-1]-b[i+GW-1];
+      const gy=b[i+GW-1]+2*b[i+GW]+b[i+GW+1]-b[i-GW-1]-2*b[i-GW]-b[i-GW+1];e[i]=Math.hypot(gx,gy)}
+    const sorted=Float32Array.from(e).sort();const th=sorted[Math.floor(sorted.length*0.9)];
+    for(let i=0;i<e.length;i++)m[i]=e[i]>th&&e[i]>0.08?1:0;
+  }
+  return {m,lum:g};
+}
+function blur(g,W,H){const o=new Float32Array(g.length),t=new Float32Array(g.length);const k=[1,4,6,4,1];
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){let s=0,n=0;for(let j=-2;j<=2;j++){const xx=x+j;if(xx<0||xx>=W)continue;s+=g[y*W+xx]*k[j+2];n+=k[j+2]}t[y*W+x]=s/n}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){let s=0,n=0;for(let j=-2;j<=2;j++){const yy=y+j;if(yy<0||yy>=H)continue;s+=t[yy*W+x]*k[j+2];n+=k[j+2]}o[y*W+x]=s/n}
+  return o}
+
+// ---------- 2. thin it to one-pixel lines (Zhang-Suen)
+function thin(m,W,H){
+  const a=m.slice();let changed=true;const del=[];
+  const P=(i)=>[a[i-W],a[i-W+1],a[i+1],a[i+W+1],a[i+W],a[i+W-1],a[i-1],a[i-W-1]];
+  for(let x=0;x<W;x++){a[x]=0;a[(H-1)*W+x]=0}for(let y=0;y<H;y++){a[y*W]=0;a[y*W+W-1]=0}
+  while(changed){changed=false;
+    for(let step=0;step<2;step++){del.length=0;
+      for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(!a[i])continue;const p=P(i);
+        const B=p[0]+p[1]+p[2]+p[3]+p[4]+p[5]+p[6]+p[7];if(B<2||B>6)continue;
+        let A=0;for(let k=0;k<8;k++)if(!p[k]&&p[(k+1)%8])A++;if(A!==1)continue;
+        if(step===0){if(p[0]*p[2]*p[4]||p[2]*p[4]*p[6])continue}else{if(p[0]*p[2]*p[6]||p[0]*p[4]*p[6])continue}
+        del.push(i)}
+      if(del.length){changed=true;for(const i of del)a[i]=0}}}
+  return a}
+
+// ---------- 3. follow the lines into strokes, then join them into one path
+function strokes(a,W,H){
+  const N8=[-W,-W+1,1,W+1,W,W-1,-1,-W-1];const seen=new Uint8Array(a.length);const out=[];
+  const deg=i=>{let n=0;for(const d of N8)if(a[i+d])n++;return n};
+  const order=[];for(let i=0;i<a.length;i++)if(a[i])order.push(i);
+  order.sort((p,q)=>(deg(p)===1?0:1)-(deg(q)===1?0:1));
+  for(const s of order){if(seen[s])continue;const st=[];let c=s;
+    while(c>=0){seen[c]=1;st.push(c);let nx=-1;
+      for(const k of [0,2,4,6,1,3,5,7]){const j=c+N8[k];if(a[j]&&!seen[j]){nx=j;break}}c=nx}
+    if(st.length>2)out.push(st.map(i=>[i%W,(i/W)|0]))}
+  return out}
+function join(S,minLen){
+  S=S.filter(s=>s.length>=minLen).sort((p,q)=>q.length-p.length).slice(0,700);
+  if(!S.length)return [];
+  // light smoothing
+  S=S.map(s=>s.map((p,i)=>{const a=s[Math.max(0,i-2)],b=s[Math.min(s.length-1,i+2)];return [(a[0]+2*p[0]+b[0])/4,(a[1]+2*p[1]+b[1])/4]}));
+  let start=S.reduce((bi,s,i)=>Math.min(s[0][0],s[s.length-1][0])<Math.min(S[bi][0][0],S[bi][S[bi].length-1][0])?i:bi,0);
+  let cur=S[start];if(cur[cur.length-1][0]<cur[0][0])cur=cur.slice().reverse();
+  const used=new Uint8Array(S.length);used[start]=1;const path=[];const jump=[];
+  const push=(s,isJump)=>{for(const p of s){path.push(p);jump.push(isJump)}};
+  push(cur,0);
+  for(let n=1;n<S.length;n++){const e=path[path.length-1];let bi=-1,bd=1e18,rev=false;
+    for(let i=0;i<S.length;i++){if(used[i])continue;const s=S[i];
+      const d0=(s[0][0]-e[0])**2+(s[0][1]-e[1])**2,d1=(s[s.length-1][0]-e[0])**2+(s[s.length-1][1]-e[1])**2;
+      if(d0<bd){bd=d0;bi=i;rev=false}if(d1<bd){bd=d1;bi=i;rev=true}}
+    used[bi]=1;push(rev?S[bi].slice().reverse():S[bi],0)}
+  // mark the joining moves: a step longer than 3 px is a jump between strokes
+  for(let i=1;i<path.length;i++)jump[i-1]=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1])>3?1:0;
+  return {path,jump}}
+
+// ---------- 4. resample to an even hand speed, add speed values
+function resample(path,jump,n){
+  const L=[0];for(let i=1;i<path.length;i++)L.push(L[i-1]+Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]));
+  const tot=L[L.length-1];const P=[],J=[];let j=0;
+  for(let k=0;k<n;k++){const s=tot*k/(n-1);while(j<L.length-2&&L[j+1]<s)j++;const f=(s-L[j])/Math.max(1e-9,L[j+1]-L[j]);
+    P.push([path[j][0]+(path[j+1][0]-path[j][0])*f,path[j][1]+(path[j+1][1]-path[j][1])*f]);J.push(jump[j])}
+  return {P,J,tot}}
+function speeds(P,J){
+  const n=P.length,v=new Float32Array(n);
+  for(let i=0;i<n;i++){const a=P[Math.max(0,i-3)],b=P[i],c=P[Math.min(n-1,i+3)];
+    const a1=Math.atan2(b[1]-a[1],b[0]-a[0]),a2=Math.atan2(c[1]-b[1],c[0]-b[0]);let d=Math.abs(a2-a1);if(d>Math.PI)d=2*Math.PI-d;
+    let s=0.3+0.65*(1-Math.min(1,d*1.6));const u=i/(n-1);
+    if(state.feel==='pulse')s=((u*16)%1<0.3)?Math.max(s,0.95):s*0.45;
+    if(state.feel==='swell')s=0.15+0.85*(0.5-0.5*Math.cos(2*Math.PI*3*u));
+    if(state.feel==='steady')s=0.55;
+    v[i]=J[i]?0.08:s}
+  for(let i=1;i<n-1;i++)if(!J[i])v[i]=(v[i-1]+2*v[i]+v[i+1])/4;
+  return v}
+
+// ---------- 5. place it, as Tether or Tether 3D data
+const W4=3840,H4=2160;
+function place(P,lum){
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of P){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}
+  const cx=(x0+x1)/2,cy=(y0+y1)/2,span=Math.max((x1-x0)/16,(y1-y0)/9,1e-6);
+  // normalised: u across (-1..1 for 16 units), w up
+  return P.map(p=>{const u=(p[0]-cx)/span/8,w=-(p[1]-cy)/span/8;
+    let l=0.5;if(lum){const ix=Math.min(GW-1,Math.max(0,Math.round(p[0]))),iy=Math.min(GH-1,Math.max(0,Math.round(p[1])));l=lum[iy*GW+ix]}
+    return [u,w,l]})}
+const yaw=32*Math.PI/180,pit=22*Math.PI/180;
+function proj(x,y,z){ // same view as the pack's Tether 3D pictures
+  const x1=Math.cos(yaw)*x+Math.sin(yaw)*z,z1=-Math.sin(yaw)*x+Math.cos(yaw)*z;
+  const y2=Math.cos(pit)*y-Math.sin(pit)*z1,z2=Math.sin(pit)*y+Math.cos(pit)*z1;
+  const f=1/(1+0.35*z2),s=1500;return [W4/2+s*x1*f,H4/2-s*y2*f]}
+function unproj(x2,y2,z2){const y=Math.cos(pit)*y2+Math.sin(pit)*z2,z1=-Math.sin(pit)*y2+Math.cos(pit)*z2;
+  return [Math.cos(yaw)*x2-Math.sin(yaw)*z1,y,Math.sin(yaw)*x2+Math.cos(yaw)*z1]}
+function build(N,v,tot){
+  const n=N.length;const dur=Math.min(24,Math.max(4,tot/GW*14));const t=new Float32Array(n);for(let i=0;i<n;i++)t[i]=dur*i/(n-1);
+  if(state.dim==='2d'){
+    const X=new Float32Array(n),Y=new Float32Array(n);
+    for(let i=0;i<n;i++){X[i]=0.5+N[i][0]*0.42;Y[i]=0.5-N[i][1]*0.42*16/9}
+    return {t,X,Y,v,px:X.map(a=>a*W4),py:Y.map(a=>a*H4)}}
+  // build it facing the plug-in's default view, then turn it into the block, so it reads straight away and shows depth when you turn it
+  const P3=[];for(let i=0;i<n;i++){let x=N[i][0]*0.38,y=N[i][1]*0.38,z=0;const u=i/(n-1);
+    if(state.depth==='arc')z=0.22*Math.cos(Math.PI*N[i][0])-0.1;
+    if(state.depth==='twist'){const a=N[i][0]*0.9;z=-x*Math.sin(a);x=x*Math.cos(a)}
+    if(state.depth==='wave')z=0.18*Math.sin(2*Math.PI*(2*N[i][0]+u));
+    if(state.depth==='bright')z=state.src==='pic'?(N[i][2]-0.5)*0.5:0.22*Math.cos(Math.PI*N[i][0])-0.1;
+    const o=unproj(x,y,z);P3.push(o.map(c=>Math.max(-0.49,Math.min(0.49,c))))}
+  const X=new Float32Array(n),Y=new Float32Array(n),Z=new Float32Array(n),px=new Float32Array(n),py=new Float32Array(n);
+  for(let i=0;i<n;i++){X[i]=0.5+P3[i][0];Y[i]=0.5+P3[i][1];Z[i]=0.5+P3[i][2];const q=proj(...P3[i]);px[i]=q[0];py[i]=q[1]}
+  return {t,X,Y,Z,v,px,py}}
+
+// ---------- 6. draw it like the pack pictures
+function render(ctx,W,H,d){
+  const k=W/W4;ctx.fillStyle='#040406';ctx.fillRect(0,0,W,H);
+  const col=state.dim==='2d'?[255,150,40]:[60,200,255];
+  if(state.dim==='3d'){const C=[];for(const a of [-.5,.5])for(const b of [-.5,.5])for(const c of [-.5,.5])C.push([a,b,c]);
+    ctx.strokeStyle='rgb(38,52,64)';ctx.lineWidth=4*k;ctx.beginPath();
+    for(let i=0;i<8;i++)for(let j=i+1;j<8;j++){let diff=0;for(let a=0;a<3;a++)if(C[i][a]!==C[j][a])diff++;if(diff===1){const p=proj(...C[i]),q=proj(...C[j]);ctx.moveTo(p[0]*k,p[1]*k);ctx.lineTo(q[0]*k,q[1]*k)}}ctx.stroke()}
+  ctx.lineCap='round';ctx.lineJoin='round';
+  for(const pass of [{w:40,b:46,a:0.32},{w:20,b:14,a:0.5},{w:11,b:0,a:1}]){
+    ctx.shadowBlur=pass.b*k;
+    for(let lv=0;lv<8;lv++){const lo=lv/8,hi=(lv+1)/8;ctx.beginPath();let on=false;
+      for(let i=0;i<d.px.length-1;i++){const vv=(d.v[i]+d.v[i+1])/2;if(vv>=lo&&(vv<hi||lv===7&&vv<=1)){if(!on){ctx.moveTo(d.px[i]*k,d.py[i]*k);on=true}ctx.lineTo(d.px[i+1]*k,d.py[i+1]*k)}else on=false}
+      const a=(70+185*(lv+0.5)/8)/255*pass.a;const c=pass.b?col:col.map(x=>Math.round(x*0.6+255*0.45));
+      ctx.strokeStyle=`rgba(${Math.min(255,c[0])},${Math.min(255,c[1])},${Math.min(255,c[2])},${a})`;ctx.shadowColor=`rgba(${col[0]},${col[1]},${col[2]},${a})`;
+      ctx.lineWidth=pass.w*k;ctx.stroke()}}
+  ctx.shadowBlur=0}
+
+// ---------- 7. the PNG with the drawing data inside
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function chunk(type,data){const out=new Uint8Array(12+data.length);const dv=new DataView(out.buffer);dv.setUint32(0,data.length);
+  for(let i=0;i<4;i++)out[4+i]=type.charCodeAt(i);out.set(data,8);dv.setUint32(8+data.length,crc32(out.subarray(4,8+data.length)));return out}
+function tth1(t,X,Y,v){const n=t.length;const b=new Uint8Array(8+16*n);const dv=new DataView(b.buffer);b.set([84,84,72,49]);dv.setUint32(4,n,true);
+  for(let i=0;i<n;i++){dv.setFloat32(8+16*i,t[i],true);dv.setFloat32(12+16*i,X[i],true);dv.setFloat32(16+16*i,Y[i],true);dv.setFloat32(20+16*i,v[i],true)}return chunk('teTh',b)}
+function tt3d(t,X,Y,Z,v){const n=t.length;const b=new Uint8Array(12+20*n);const dv=new DataView(b.buffer);b.set([84,84,51,68]);dv.setUint32(4,n,true);dv.setUint32(8,0,true);
+  for(let i=0;i<n;i++){const o=12+20*i;dv.setFloat32(o,t[i],true);dv.setFloat32(o+4,X[i],true);dv.setFloat32(o+8,Y[i],true);dv.setFloat32(o+12,Z[i],true);dv.setFloat32(o+16,v[i],true)}return chunk('teT3',b)}
+function withChunks(png,chunks){let i=png.length-12; // IEND is the last 12 bytes
+  const extra=chunks.reduce((s,c)=>s+c.length,0);const out=new Uint8Array(png.length+extra);out.set(png.subarray(0,i));let o=i;for(const c of chunks){out.set(c,o);o+=c.length}out.set(png.subarray(i),o);return out}
+
+// ---------- go
+async function make(){
+  status('Drawing…');$('go').disabled=true;await new Promise(r=>setTimeout(r,20));
+  try{
+    const {m,lum}=state.src==='pic'&&state.img?picMask():await textMask();
+    const a=thin(m,GW,GH);const S=strokes(a,GW,GH);
+    const j=join(S,state.src==='pic'?(state.ptype==='photo'?10:6):3);
+    if(!j.path||j.path.length<4){status('Nothing to draw there. Try other words or a bolder picture.');return}
+    const n=Math.max(300,Math.min(4000,Math.round(j.path.length*1.2)));
+    const r=resample(j.path,j.jump,n);const v=speeds(r.P,r.J);
+    // carry brightness along for "from the picture"
+    const N=place(r.P,lum);const d=build(N,v,r.tot);last=d;
+    const ctx=$('view').getContext('2d');render(ctx,1920,1080,d);
+    $('dl').disabled=false;status(`${n} points, ${d.t[n-1].toFixed(1)} seconds of drawing.`);
+  }catch(e){console.error(e);status('Something went wrong making that one. Try again.')}
+  finally{$('go').disabled=false}}
+$('go').addEventListener('click',make);
+$('dl').addEventListener('click',async()=>{if(!last)return;status('Making the full-size PNG…');await new Promise(r=>setTimeout(r,20));
+  const c=document.createElement('canvas');c.width=W4;c.height=H4;render(c.getContext('2d'),W4,H4,last);
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));const png=new Uint8Array(await blob.arrayBuffer());
+  const d=last;const ch=state.dim==='2d'?[tth1(d.t,d.X,d.Y,d.v)]:[tt3d(d.t,d.X,d.Y,d.Z,d.v),tth1(d.t,d.px.map(x=>x/W4),d.py.map(y=>y/H4),d.v)];
+  const out=withChunks(png,ch);
+  const base=(state.src==='pic'&&state.img?($('picname').textContent.replace(/\.[^.]+$/,'')):$('txt').value.trim()||'drawing').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'drawing';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'image/png'}));a.download=`${state.dim==='2d'?'Tether':'Tether-3D'}-${base}.png`;
+  document.body.appendChild(a);a.click();a.remove();status('Downloaded. Load it with IMPORT IMAGE.')});
+make();
+})();
+</script>
+</body>
+</html>
