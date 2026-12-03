@@ -174,9 +174,19 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
 .maker-sec p.lead{color:var(--muted);max-width:760px;margin:0 0 20px}
 .maker-frame{width:100%;height:760px;border:1px solid var(--line);border-radius:10px;background:#0b0a09;display:block}
 @media(max-width:860px){.maker-frame{height:1400px}}
-.tether-top{padding:48px 0 8px}
-.tether-top h1{font-family:Oswald,sans-serif;font-weight:500;font-size:44px;margin:0 0 6px}
-.tether-top p{color:var(--muted);max-width:760px;margin:0 0 18px}
+.tether-top{padding:40px 0 24px}
+.tether-top h1{font-family:Oswald,sans-serif;font-weight:500;font-size:44px;line-height:1.1;margin:0 0 10px}
+.tether-top p{color:var(--muted);max-width:560px;margin:0 0 18px}
+.tt-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:32px;align-items:center}
+.tt-btns{display:flex;flex-wrap:wrap;gap:10px}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000;cursor:pointer}
+.yt img{width:100%;height:100%;object-fit:cover;display:block}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;background:rgba(201,154,85,.92);border-radius:12px}
+.yt-play::after{content:"";position:absolute;left:28px;top:14px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #1a140c}
+.yt:hover .yt-play{background:#e7c48a}
+.tether-top .tt-cap{font-size:13px;margin:8px 0 0}
+@media(max-width:860px){.tt-grid{grid-template-columns:1fr;gap:18px}.tether-top h1{font-size:34px}.tether-top{padding:28px 0 16px}}
 </style>
 </head>
 <body>
@@ -196,10 +206,19 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
 </header>
 
 <section class="tether-top">
-  <div class="wrap">
-    <h1>Tether and Tether 3D</h1>
-    <p>Two free plug-ins for Windows and Mac. Draw with the mouse and the drawing moves your sound, in time with your track. Pro Tools (AAX) versions are coming soon.</p>
-    <p><a class="btn" href="#tether">Tether</a> <a class="btn" href="#tether-3d">Tether 3D</a> <a class="btn ghost" href="#maker">Make a drawing</a></p>
+  <div class="wrap tt-grid">
+    <div class="tt-text">
+      <h1>Tether and Tether 3D</h1>
+      <p>Two free plug-ins for Windows and Mac. Draw with the mouse and the drawing moves your sound, in time with your track. Pro Tools (AAX) versions are coming soon.</p>
+      <p class="tt-btns"><a class="btn" href="#tether">Get Tether</a> <a class="btn" href="#tether-3d">Get Tether 3D</a> <a class="btn ghost" href="#maker">Make a drawing</a></p>
+    </div>
+    <div class="tt-video">
+      <button class="yt" data-id="tt6YQBftuec" aria-label="Play the Tether and Tether 3D video">
+        <img src="https://i.ytimg.com/vi/tt6YQBftuec/hqdefault.jpg" alt="" width="480" height="360">
+        <span class="yt-play" aria-hidden="true"></span>
+      </button>
+      <p class="tt-cap">Watch them in action</p>
+    </div>
   </div>
 </section>
 
@@ -369,6 +388,12 @@ document.querySelectorAll('.pick-card').forEach(function(c){c.hidden=!(f==='all'
 function fit(){try{var d=f.contentDocument;if(d&&d.documentElement){f.style.height=(d.documentElement.scrollHeight+4)+'px';}}catch(e){}}
 f.addEventListener('load',function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.documentElement);}catch(e){setInterval(fit,1000);}});
 window.addEventListener('resize',fit);})();
+</script>
+<script>
+document.querySelectorAll('.yt').forEach(function(b){b.addEventListener('click',function(){
+  var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';
+  f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.title='Tether and Tether 3D video';
+  b.innerHTML='';b.appendChild(f);b.style.cursor='default';},{once:true});});
 </script>
 </body>
 </html>
