@@ -220,6 +220,7 @@ html{scroll-behavior:smooth}
       <button type="button" data-f="utilities" aria-pressed="false">Utilities</button>
     </div>
     <div class="pick">
+      <a class="pick-card" data-cat="effects" href="/plugins/#scatterverb"><span class="stage"><img src="/plugins/img/float/scatterverb.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Scatterverb <span class="new-tag">New</span></span><span class="pick-one">A reverb, then a tremolo and a vibrato</span><span class="pick-price free">Free</span></span></a>
       <a class="pick-card" data-cat="effects" href="/plugins/#tether"><span class="stage"><img src="/plugins/img/float/tether.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Tether <span class="new-tag">New</span></span><span class="pick-one">Draw chaos to create structure and then chaos again</span><span class="pick-price free">Free</span></span></a>
       <a class="pick-card" data-cat="effects" href="/plugins/#tether-3d"><span class="stage"><img src="/plugins/img/float/tether-3d.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Tether 3D <span class="new-tag">New</span></span><span class="pick-one">A 3D version to turn chaos to structure to chaos</span><span class="pick-price free">Free</span></span></a>
       <a class="pick-card" data-cat="effects" href="/plugins/#hammerplate"><span class="stage"><img src="/plugins/img/float/hammerplate.webp" alt="" loading="lazy"></span><span class="info"><span class="pick-name">Hammerplate <span class="new-tag">New</span></span><span class="pick-one">A cymbal reverb: a cymbal sample becomes the reverb</span><span class="pick-price free">Free</span></span></a>
@@ -247,6 +248,71 @@ html{scroll-behavior:smooth}
       </div>
       <p class="signup-msg" role="status"></p>
     </form>
+  </div>
+</section>
+
+<section id="scatterverb-sec">
+  <div class="wrap">
+    <div class="plug" id="scatterverb">
+      <div class="plug-text">
+        <div class="plug-head"><h2>Scatterverb</h2></div>
+        <p class="one">A reverb, then a tremolo and a vibrato.</p>
+        <p>The reverb always comes first. After it, a tremolo moves the volume and a vibrato moves the pitch. ORDER sets which of the two comes next.</p>
+        <p>The tremolo and vibrato have the same controls, and both can run free or lock to the tempo of your song.</p>
+        <ul class="feat">
+          <li>Reverb: Room, Chamber, Hall or Church, with Modern, 1980s or 1970s colour, and FREEZE</li>
+          <li>SIZE, DECAY from 0.2 to 30 seconds, PRE-DELAY (free or synced), DIFFUSION, EARLY / LATE and WIDTH</li>
+          <li>Low and high decay, movement in the tail, low and high cut, and a picture of how long the tail lasts at each frequency</li>
+          <li>Tremolo and vibrato: sine, triangle, square, saw up, saw down or random</li>
+          <li>RATE free from 0.05 to 500 Hz, or synced from 4 bars to 1/32, dotted and triplet</li>
+          <li>STEREO on each (180&deg; on the tremolo is an auto-pan), DRIVE before or after</li>
+          <li>MIX, SATURATION and OUTPUT, with 0, 50/50 and 100 buttons</li>
+          <li>Under 1% of one CPU core with the default settings</li>
+          <li>Tells you when an update is out</li>
+        </ul>
+      </div>
+      <div class="support">
+        <p>Scatterverb is free. If it's useful to you, you can support me on Patreon.</p>
+        <a class="btn" href="https://www.patreon.com/cymbalsamples" target="_blank" rel="noopener">Support me on Patreon</a>
+      </div>
+      <div class="shots">
+        <div><img src="/plugins/img/Scatterverb-1.0-window.jpg" width="900" height="559" alt="The Scatterverb window" loading="lazy"></div>
+      </div>
+    </div>
+
+    <div class="dl2">
+      <div class="card">
+        <h3>Scatterverb for Windows</h3>
+        <div class="meta">Version 1.0 · VST3 · 64-bit · Windows 10 or 11 · 4.8 MB</div>
+        <p>For Reaper, Ableton Live, Cubase, Studio One, FL Studio, Bitwig and other VST3 hosts.</p>
+        <a class="btn" href="https://github.com/CollingwoodCymbals/cymbalsamples/releases/download/scatterverb-1.0/Scatterverb-1.0-Windows.zip" download>Download for Windows</a>
+      </div>
+      <div class="card">
+        <h3>Scatterverb for Mac</h3>
+        <div class="meta">Version 1.0 · AU + VST3 · Apple silicon &amp; Intel · macOS 10.15+ · 5.5 MB</div>
+        <p>Audio Unit for Logic Pro and GarageBand, plus a VST3 for other hosts. Signed and notarised by Apple.</p>
+        <a class="btn" href="https://github.com/CollingwoodCymbals/cymbalsamples/releases/download/scatterverb-1.0/Scatterverb-1.0-Mac.zip" download>Download for Mac</a>
+      </div>
+    </div>
+    <p class="upd">Pro Tools (AAX) versions are coming soon.</p>
+    <p class="upd"><a href="/downloads/Scatterverb-1.0-Manual.pdf">Read the Scatterverb manual (PDF)</a>. It's also inside both downloads.</p>
+
+    <details class="inst">
+      <summary>How to install</summary>
+      <h4>Windows</h4>
+      <ol class="steps">
+        <li>Unzip the download.</li>
+        <li>Copy the <code>Scatterverb.vst3</code> folder into your VST3 folder. The usual one is <code>C:\Program Files\Common Files\VST3</code></li>
+        <li>Rescan plug-ins in your DAW. Scatterverb is listed under Collingwood Cymbals.</li>
+      </ol>
+      <h4>Mac</h4>
+      <ol class="steps">
+        <li>Unzip the download.</li>
+        <li>In Finder choose Go › Go to Folder… and paste <code>~/Library/Audio/Plug-Ins/Components</code>, then drag <code>Scatterverb.component</code> in. For VST3 hosts, put <code>Scatterverb.vst3</code> in <code>~/Library/Audio/Plug-Ins/VST3</code>.</li>
+        <li>Open your DAW. Scatterverb is listed under Collingwood Cymbals.</li>
+      </ol>
+    </details>
+    <p class="totop"><a class="btn ghost" href="#plugins-top">&uarr; Back to top</a></p>
   </div>
 </section>
 
