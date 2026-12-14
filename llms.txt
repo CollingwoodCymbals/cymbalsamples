@@ -1,0 +1,17 @@
+# Cymbal Samples
+
+> Free audio plug-ins and free cymbal samples from Collingwood Cymbals, a hand cymbal maker in Bristol, England (Dave Collingwood). Plug-ins for Windows and Mac: VST3 on Windows, AU and VST3 on Mac. The samples are real hand-hammered cymbals made in the Collingwood workshop. Pro Tools (AAX) versions are coming soon.
+
+## Free plug-ins
+- [Alloy, a free cymbal plug-in](https://cymbalsamples.com/): real hand-hammered cymbal hits; works in Logic, Cubase, Reaper, Ableton Live, FL Studio and Studio One. Try it in the browser.
+- [All plug-ins](https://cymbalsamples.com/plugins/): Scatterverb (modulated reverb), Sediment (reverb you shape like an EQ), Hammerplate (cymbal reverb), Strata (delay that only echoes the frequencies you choose), Tremor (tremolo you shape like an EQ), Groan (kick drum synth), Lantern (an instrument that plays a picture), Haze (a picture of your mix), Column, Kestrel and Mono. All free to download.
+- [Tether and Tether 3D](https://cymbalsamples.com/tether/): draw a movement with the mouse and it moves your sound in time.
+
+## Free cymbal samples
+- [Splash Trio and Crash Pair](https://cymbalsamples.com/): free WAV packs of hand-hammered Collingwood cymbals, 48 kHz 24-bit, stereo ribbon pair plus mono mic, ready for Alloy.
+
+## About
+- [How the plug-ins are made](https://cymbalsamples.com/how-the-plugins-are-made/)
+- [Collingwood Cymbals](https://www.collingwoodcymbals.com/): handmade cymbals, made by hand in Bristol, England
+- [Make Your Own Cymbal](https://www.makeyourowncymbal.com/): one-day cymbal-making experiences and gift vouchers in Bristol
+- [Free cymbal-making guides](https://www.collingwoodcymbals.com/cymbalsmith-resources)
