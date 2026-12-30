@@ -49,6 +49,7 @@ sup.fr{font-size:.6em;vertical-align:.55em;line-height:0;margin-left:1px}
 .hero-list{margin:0 0 22px;padding-left:20px;color:#d6cec2;font-size:16px;line-height:1.7;max-width:560px}
 .free-tag{display:inline-block;background:#24301f;color:#a9e39c;border:1px solid #3c5a33;border-radius:20px;padding:3px 12px;font-size:13px;margin-bottom:18px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 14px}
+.alt-dl{margin:10px 0 0;font-size:14px;color:var(--muted)}.alt-dl a{color:inherit;text-decoration:underline}
 .fine{font-size:13px;color:var(--muted)}
 .hero-img{border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);border:1px solid #000}
 .hero-img img{display:block;width:100%;height:auto}
@@ -505,7 +506,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
         <h3>Alloy for Mac</h3>
         <div class="meta">Version 1.2 · AU + VST3 · Apple silicon &amp; Intel · macOS 10.15+ · 3 MB</div>
         <p>Audio Unit instrument for Logic Pro and GarageBand, plus a VST3 for other hosts. Signed and notarised by Apple.</p>
-        <a class="btn" href="https://github.com/CollingwoodCymbals/cymbalsamples/releases/download/alloy-1.2/Alloy-1.2-Mac.zip" download>Download for Mac</a>
+        <a class="btn" href="https://github.com/CollingwoodCymbals/cymbalsamples/releases/download/alloy-1.2-mac-installer/Alloy-1.2-Mac-Installer.pkg" download>Download installer for Mac</a>
+        <p class="alt-dl">Prefer to install by hand? <a href="https://github.com/CollingwoodCymbals/cymbalsamples/releases/download/alloy-1.2/Alloy-1.2-Mac.zip" download>Get the .zip instead</a> (it has the manual inside).</p>
       </div>
       <div class="card">
         <h3>Alloy Test 1 hits</h3>
@@ -526,7 +528,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
         <li>Move it into your VST3 folder. The usual one is <code>C:\Program Files\Common Files\VST3</code></li>
         <li>Rescan plug-ins in your DAW and add Alloy to an instrument track.</li>
       </ol>
-      <h4>Mac</h4>
+      <h4>Mac (installer)</h4>
+      <ol class="steps">
+        <li>Double-click <code>Alloy-1.2-Mac-Installer.pkg</code>, then Continue and Install. Your Mac asks for its password once.</li>
+        <li>In Logic, make a Software Instrument track and pick AU Instruments › Collingwood › Alloy. VST3 hosts: rescan your plug-ins.</li>
+      </ol>
+      <h4>Mac (by hand, from the .zip)</h4>
       <ol class="steps">
         <li>Unzip the download and open <code>READ ME FIRST.txt</code>.</li>
         <li>In Finder choose Go › Go to Folder… and paste <code>~/Library/Audio/Plug-Ins/Components</code>, then drag <code>Alloy.component</code> in. For VST3 hosts, put <code>Alloy.vst3</code> in <code>~/Library/Audio/Plug-Ins/VST3</code>.</li>
