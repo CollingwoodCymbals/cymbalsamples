@@ -59,6 +59,7 @@ section{padding:64px 0;border-top:1px solid var(--line)}
 h2{font:500 clamp(28px,3.6vw,40px)/1.15 Oswald,sans-serif;margin:8px 0 12px}
 .sec-head p{color:#cfc7bb;margin:0}
 /* downloads */
+.alt-dl{margin:10px 0 0;font-size:14px;color:var(--muted,#a99f93)}.alt-dl a{color:inherit;text-decoration:underline}
 .dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:900px){.dl-grid{grid-template-columns:1fr}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column}
@@ -1027,7 +1028,8 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
         <h3>Mono for Mac</h3>
         <div class="meta">Version 1.0 · AU + VST3 · Apple silicon &amp; Intel · macOS 10.15+ · 1 MB</div>
         <p>Audio Unit for Logic Pro and GarageBand, plus a VST3 for other hosts. Signed and notarised by Apple.</p>
-        <a class="btn" href="https://github.com/CollingwoodCymbals/cymbalsamples/releases/download/mono-1.0/Mono-1.0-Mac.zip" download>Download for Mac</a>
+        <a class="btn" href="https://github.com/CollingwoodCymbals/cymbalsamples/releases/download/mono-1.0-mac-installer/Mono-1.0-Mac-Installer.pkg" download>Download installer for Mac</a>
+        <p class="alt-dl">Prefer to install by hand? <a href="https://github.com/CollingwoodCymbals/cymbalsamples/releases/download/mono-1.0/Mono-1.0-Mac.zip" download>Get the .zip instead</a>.</p>
       </div>
     </div>
 
@@ -1039,7 +1041,12 @@ section.top .sec-head{margin-bottom:36px;padding-bottom:28px;border-bottom:1px s
         <li>Copy the <code>Mono.vst3</code> folder into your VST3 folder. The usual one is <code>C:\Program Files\Common Files\VST3</code></li>
         <li>Rescan plug-ins in your DAW. Mono is listed under Collingwood Cymbals.</li>
       </ol>
-      <h4>Mac</h4>
+      <h4>Mac (installer)</h4>
+      <ol class="steps">
+        <li>Double-click <code>Mono-1.0-Mac-Installer.pkg</code>, then Continue and Install. Your Mac asks for its password once.</li>
+        <li>Open your DAW. Mono is listed under Collingwood Cymbals.</li>
+      </ol>
+      <h4>Mac (by hand, from the .zip)</h4>
       <ol class="steps">
         <li>Unzip the download.</li>
         <li>In Finder choose Go › Go to Folder… and paste <code>~/Library/Audio/Plug-Ins/Components</code>, then drag <code>Mono.component</code> in. For VST3 hosts, put <code>Mono.vst3</code> in <code>~/Library/Audio/Plug-Ins/VST3</code>.</li>
